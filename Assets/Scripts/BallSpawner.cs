@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.WSA;
 
 public class BallSpawner : MonoBehaviour
 {
@@ -19,7 +18,7 @@ public class BallSpawner : MonoBehaviour
     {
         balls[randomIndex].SetActive(true);
         balls[randomIndex].transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        balls[randomIndex].GetComponent<Ball>().Launch(90, 50);
+        balls[randomIndex].GetComponent<Ball>().Launch(90, Random.Range(20f, 60f), false);
         balls.RemoveAt(randomIndex);
 
         if (balls.Count > 0)
