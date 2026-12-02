@@ -51,14 +51,14 @@ public class SpeedBall : Ball
         launchTimer += Time.deltaTime;
 
         // dont want threats to be called each frame probably maybe
-        if (threatTimer >= threatCheckCooldown)
+        if (threatTimer >= threatCheckCooldown && canLaunch)
         {
             threatTimer = 0f;
             CheckIncomming(); 
         }
 
         // launch based on timer yayyy
-        if (launchTimer > launchCooldown)
+        if (launchTimer > launchCooldown && canLaunch)
         {
             launchTimer = 0f;
 

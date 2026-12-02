@@ -35,6 +35,12 @@ public abstract class Ball : MonoBehaviour
         {
             points += collision.gameObject.GetComponent<Point>().amount;
         }
+        if (collision.gameObject.tag == "Ball")
+        {
+            Vector3 pushDirection = (collision.transform.position - transform.position).normalized;
+
+            collision.gameObject.GetComponent<Rigidbody>().AddForce(pushDirection + rb.linearVelocity * 10, ForceMode.Impulse);
+        }
     }
 
     private void OnTriggerEnter(Collider collider)

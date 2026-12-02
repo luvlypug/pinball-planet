@@ -2906,6 +2906,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1088797054 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3789145589623675210, guid: effc2d27e9a8f574cacebc179800e461, type: 3}
+  m_PrefabInstance: {fileID: 446259177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1102088194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3989,7 +4000,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   pauseScreen: {fileID: 841593577}
-  quitButton: {fileID: 0}
+  quitButton: {fileID: 1088797054}
   winScreen: {fileID: 1513100558}
   loseScreen: {fileID: 857422491}
   isPaused: 0
