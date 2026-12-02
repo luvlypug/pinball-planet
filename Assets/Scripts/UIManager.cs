@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
     [SerializeField] private GameObject pauseScreen;
+    [SerializeField] private Button quitButton;
 
     public GameObject winScreen;
     public GameObject loseScreen;
@@ -22,6 +24,10 @@ public class UIManager : MonoBehaviour
         }
 
         Instance = this;
+
+        #if UNITY_WEBGL
+            quitButton.interactable = false;
+        #endif
     }
 
     public void OnPause()
@@ -53,5 +59,15 @@ public class UIManager : MonoBehaviour
     public void ReplayButton()
     {
         SceneManager.LoadScene(1);
+    }
+
+    public void MainMenuButton()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+    public void QuitButton()
+    {
+        Application.Quit();
     }
 }
