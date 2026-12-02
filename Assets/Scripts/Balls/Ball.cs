@@ -26,7 +26,7 @@ public abstract class Ball : MonoBehaviour
     public void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        //StartCoroutine(LaunchCooldown(1));
+        StartCoroutine(LaunchCooldown(1));
     }
 
     private void OnCollisionEnter(Collision collision)
