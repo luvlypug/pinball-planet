@@ -47,6 +47,7 @@ public abstract class Ball : MonoBehaviour
         if (collider.gameObject.name == "End")
         {
             isEliminated = true;
+            face.SetActive(false);
             gameObject.SetActive(false);
 
             if(this.gameObject.name == "Player Ball")
@@ -54,8 +55,16 @@ public abstract class Ball : MonoBehaviour
                 UIManager.Instance.loseScreen.SetActive(true);
                 UIManager.Instance.Pause();
             }
+            else
+            {
+                GameplayManager.Instance.numEliminated++;
 
-            GameplayManager.Instance.numEliminated++;
+                if (GameplayManager.Instance.numEliminated >= 5)
+                {
+                    UIManager.Instance.winScreen.SetActive(true);
+                    UIManager.Instance.Pause();
+                }
+            }
         }
     }
 
