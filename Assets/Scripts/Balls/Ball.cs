@@ -3,20 +3,15 @@ using UnityEngine;
 
 public abstract class Ball : MonoBehaviour
 {
-    [HideInInspector] public static int maxPoints = 100;
-
-
     public float speed;
     public float minPower;
     public float maxPower;
 
-    [SerializeField] private GameObject face;
-    [SerializeField] private float faceOffsetY;
-    [SerializeField] private float faceOffsetZ;
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public bool canLaunch = true;
     [HideInInspector] public bool canAbility = false;
-    [HideInInspector] public int points = 0;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+    [HideInInspector] public int points = 0;
+    [HideInInspector] public static int maxPoints = 100;
     [HideInInspector] public Vector3 currentDirection;
     [HideInInspector] public Vector3 launchDirection;
     [HideInInspector] public float power;
@@ -47,24 +42,15 @@ public abstract class Ball : MonoBehaviour
         if (collider.gameObject.name == "End")
         {
             isEliminated = true;
-            face.SetActive(false);
             gameObject.SetActive(false);
 
-            if(this.gameObject.name == "Player Ball")
+            /*if (this.gameObject.name == "Player Ball")
             {
                 UIManager.Instance.loseScreen.SetActive(true);
                 UIManager.Instance.Pause();
-            }
-            else
-            {
-                GameplayManager.Instance.numEliminated++;
+            }*/
 
-                if (GameplayManager.Instance.numEliminated >= 5)
-                {
-                    UIManager.Instance.winScreen.SetActive(true);
-                    UIManager.Instance.Pause();
-                }
-            }
+            GameplayManager.Instance.numEliminated++;
         }
     }
 
@@ -112,19 +98,17 @@ public abstract class Ball : MonoBehaviour
         Vector3 velocity = rb.linearVelocity;
         Vector3 rollingDirection = velocity.normalized;
         Vector3 flatDirection = new Vector3(velocity.x, 0f, velocity.z).normalized;
-        
-        if (rollingDirection.magnitude > 0.1f && face != null)
+
+        // Debug visualization (draws a green line showing the direction)
+        if (rollingDirection.magnitude > 0.1f)
         {
-            face.SetActive(gameObject.activeSelf);
-            face.transform.position = transform.position + (rollingDirection * faceOffsetZ) + new Vector3(0, faceOffsetY, 0);
-            Quaternion targetRotation = Quaternion.LookRotation(rollingDirection, Vector3.up);
-            face.transform.rotation = targetRotation;
+            Debug.DrawRay(transform.position, rollingDirection * 2f, Color.green);
         }
 
         return flatDirection;
     }
 
-    public IEnumerator LaunchCooldown(float seconds) 
+    public IEnumerator LaunchCooldown(float seconds)
     {
         canLaunch = false;
         yield return new WaitForSeconds(seconds);

@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 7800317358611805512}
   - component: {fileID: 4175513039039550760}
   - component: {fileID: -2950799240579950840}
+  - component: {fileID: -7353337642434297270}
   m_Layer: 0
   m_Name: HopBall
   m_TagString: Ball
@@ -172,7 +173,7 @@ Transform:
   m_GameObject: {fileID: 4583761389881507000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.41415, y: 0.732, z: -7.31}
+  m_LocalPosition: {x: 4, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -300,9 +301,6 @@ MonoBehaviour:
   speed: 1
   minPower: 1
   maxPower: 15
-  face: {fileID: 0}
-  faceOffsetY: 0.1
-  faceOffsetZ: 0.5
   rb: {fileID: 0}
   canLaunch: 1
   canAbility: 0
@@ -317,6 +315,35 @@ MonoBehaviour:
   threatRadius: 10
   collisionPrediction: 1
   hopForce: 2
+--- !u!114 &-7353337642434297270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4583761389881507000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ee391536c241f4086c5fbb29c6bec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeamMember
+  ball: {fileID: 0}
+  team: {fileID: 0}
+  teamId: 1
+  isTemporary: 0
+  isPlayer: 0
+  inDeadzone: 0
+  totalPointsEarned: 0
+  lastHitter: {fileID: 0}
+  lastHitTime: 0
+  chosenPickup: {fileID: 0}
+  assignedPickup: {fileID: 0}
+  assignedUntil: 0
+  harassTarget: {fileID: 0}
+  harassUntil: 0
+  reportInterval: 0.25
+  overridePowerFraction: 0.7
+  pickupInferRadius: 12
 --- !u!1 &4774291458457097558
 GameObject:
   m_ObjectHideFlags: 0
