@@ -8,6 +8,10 @@ public class MainMenuManager : MonoBehaviour
 
     public Button quitButton;
 
+    [SerializeField] private GameObject mainScreen;
+    [SerializeField] private GameObject gameModeScreen;
+    [SerializeField] private GameObject creditsScreen;
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -26,11 +30,35 @@ public class MainMenuManager : MonoBehaviour
     // Buttons
     public void PlayButton()
     {
-        SceneManager.LoadScene(1);
+        mainScreen.SetActive(false);
+        gameModeScreen.SetActive(true);
+    }
+
+    public void CreditsButton()
+    {
+        mainScreen.SetActive(false);
+        creditsScreen.SetActive(true);
     }
 
     public void QuitButton()
     {
         Application.Quit();
+    }
+
+    public void FreeForAllButton()
+    {
+        SceneManager.LoadScene(1);
+    }
+
+    public void TeamButton()
+    {
+        SceneManager.LoadScene(2);
+    }
+
+    public void BackButton()
+    {
+        mainScreen.SetActive(true);
+        gameModeScreen.SetActive(false);
+        creditsScreen.SetActive(false);
     }
 }

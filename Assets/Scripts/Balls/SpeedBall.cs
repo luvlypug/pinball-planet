@@ -5,9 +5,6 @@ using UnityEngine;
 
 public class SpeedBall : Ball
 {
-    private Rigidbody rb;
-    // private Ball ball;
-
     // launch directions 
     public int rayCount = 24;
 
