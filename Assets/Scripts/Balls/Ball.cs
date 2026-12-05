@@ -121,6 +121,7 @@ public abstract class Ball : MonoBehaviour
         
         if (rollingDirection.magnitude > 0.1f && face != null)
         {
+            // face
             face.SetActive(gameObject.activeSelf);
             face.transform.position = transform.position + (rollingDirection * faceOffsetZ) + new Vector3(0, faceOffsetY, 0);
             Quaternion targetRotation = Quaternion.LookRotation(rollingDirection, Vector3.up);
