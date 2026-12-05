@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &465556091
+--- !u!1001 &64725389
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -129,15 +129,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.22252
+      value: 2.61892
       objectReference: {fileID: 0}
     - target: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.61986
+      value: 6.78832
       objectReference: {fileID: 0}
     - target: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.0845
+      value: -2.93249
       objectReference: {fileID: 0}
     - target: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -180,4 +180,4 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 465556091}
+  - {fileID: 64725389}
