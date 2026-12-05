@@ -4,6 +4,14 @@ public class GameplayManager : MonoBehaviour
 {
     public static GameplayManager Instance { get; private set; }
 
+    public enum GameMode
+    {
+        FreeForAll,
+        Team
+    }
+
+    public GameMode currentMode;
+
     [HideInInspector] public int numEliminated;
 
     void Awake()
