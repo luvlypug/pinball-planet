@@ -4,6 +4,14 @@ public class GameplayManager : MonoBehaviour
 {
     public static GameplayManager Instance { get; private set; }
 
+    public enum GameMode
+    {
+        FreeForAll,
+        Team
+    }
+
+    public GameMode currentMode;
+
     [HideInInspector] public int numEliminated;
 
     void Awake()
@@ -20,12 +28,6 @@ public class GameplayManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Time.timeScale = 1f;
     }
 }

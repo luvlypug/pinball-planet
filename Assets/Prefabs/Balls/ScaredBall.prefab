@@ -198,6 +198,7 @@ GameObject:
   - component: {fileID: 5244743785080881229}
   - component: {fileID: 5336912017880942100}
   - component: {fileID: 4580925224282777071}
+  - component: {fileID: 5173962641579055275}
   m_Layer: 0
   m_Name: ScaredBall
   m_TagString: Ball
@@ -214,7 +215,7 @@ Transform:
   m_GameObject: {fileID: 8489458473124748731}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.74, y: 0, z: 9.5}
+  m_LocalPosition: {x: 4, y: 0, z: 4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -327,7 +328,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 4
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &4580925224282777071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353,6 +354,35 @@ MonoBehaviour:
   isEliminated: 0
   blastRadius: 5
   blastPower: 20
+--- !u!114 &5173962641579055275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8489458473124748731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ee391536c241f4086c5fbb29c6bec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeamMember
+  ball: {fileID: 0}
+  team: {fileID: 0}
+  teamId: 1
+  isTemporary: 0
+  isPlayer: 0
+  inDeadzone: 0
+  totalPointsEarned: 0
+  lastHitter: {fileID: 0}
+  lastHitTime: 0
+  chosenPickup: {fileID: 0}
+  assignedPickup: {fileID: 0}
+  assignedUntil: 0
+  harassTarget: {fileID: 0}
+  harassUntil: 0
+  reportInterval: 0.25
+  overridePowerFraction: 0.7
+  pickupInferRadius: 12
 --- !u!1 &8504785702925971547
 GameObject:
   m_ObjectHideFlags: 0

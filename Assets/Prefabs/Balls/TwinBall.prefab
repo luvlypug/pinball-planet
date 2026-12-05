@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 1992604898036542552}
   - component: {fileID: 2419577983889479015}
   - component: {fileID: 9092735325159856171}
+  - component: {fileID: -5573225551086605115}
   m_Layer: 0
   m_Name: TwinBall
   m_TagString: Ball
@@ -172,7 +173,7 @@ Transform:
   m_GameObject: {fileID: 3668818196528312746}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.0991538, y: 0.55330294, z: -5.305915}
+  m_LocalPosition: {x: -4, y: 0, z: 4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -284,7 +285,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 4
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &9092735325159856171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +319,35 @@ MonoBehaviour:
   cloneforce: 1
   abilityRange: 5
   coolDown: 10
+--- !u!114 &-5573225551086605115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3668818196528312746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ee391536c241f4086c5fbb29c6bec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeamMember
+  ball: {fileID: 0}
+  team: {fileID: 0}
+  teamId: 0
+  isTemporary: 0
+  isPlayer: 0
+  inDeadzone: 0
+  totalPointsEarned: 0
+  lastHitter: {fileID: 0}
+  lastHitTime: 0
+  chosenPickup: {fileID: 0}
+  assignedPickup: {fileID: 0}
+  assignedUntil: 0
+  harassTarget: {fileID: 0}
+  harassUntil: 0
+  reportInterval: 0.25
+  overridePowerFraction: 0.7
+  pickupInferRadius: 12
 --- !u!1 &5225722762223151587
 GameObject:
   m_ObjectHideFlags: 0

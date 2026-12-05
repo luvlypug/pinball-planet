@@ -10,7 +10,7 @@ public abstract class Ball : MonoBehaviour
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public bool canLaunch = true;
     [HideInInspector] public bool canAbility = false;
-    [HideInInspector] public int points = 0;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+    [HideInInspector] public int points = 0;
     [HideInInspector] public static int maxPoints = 100;
     [HideInInspector] public Vector3 currentDirection;
     [HideInInspector] public Vector3 launchDirection;
@@ -21,7 +21,7 @@ public abstract class Ball : MonoBehaviour
     public void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        //StartCoroutine(LaunchCooldown(1));
+        StartCoroutine(LaunchCooldown(1));
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -29,6 +29,12 @@ public abstract class Ball : MonoBehaviour
         if (collision.gameObject.tag == "Point")
         {
             points += collision.gameObject.GetComponent<Point>().amount;
+        }
+        if (collision.gameObject.tag == "Ball")
+        {
+            Vector3 pushDirection = (collision.transform.position - transform.position).normalized;
+
+            collision.gameObject.GetComponent<Rigidbody>().AddForce(pushDirection + rb.linearVelocity * 10, ForceMode.Impulse);
         }
     }
 
@@ -44,11 +50,11 @@ public abstract class Ball : MonoBehaviour
             isEliminated = true;
             gameObject.SetActive(false);
 
-            if(this.gameObject.name == "Player Ball")
+            /*if (this.gameObject.name == "Player Ball")
             {
                 UIManager.Instance.loseScreen.SetActive(true);
                 UIManager.Instance.Pause();
-            }
+            }*/
 
             GameplayManager.Instance.numEliminated++;
         }
@@ -87,7 +93,7 @@ public abstract class Ball : MonoBehaviour
 
         if (useCooldown)
         {
-            StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f + 0.5f));
+            StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
         }
     }
 
@@ -108,7 +114,7 @@ public abstract class Ball : MonoBehaviour
         return flatDirection;
     }
 
-    public IEnumerator LaunchCooldown(float seconds) 
+    public IEnumerator LaunchCooldown(float seconds)
     {
         canLaunch = false;
         yield return new WaitForSeconds(seconds);

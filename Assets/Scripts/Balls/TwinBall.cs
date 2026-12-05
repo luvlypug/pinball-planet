@@ -69,7 +69,7 @@ public class TwinBall : Ball
         {
             Vector3 moveDirection = CalculateSteering();
 
-            if (moveDirection.sqrMagnitude > 0.01f)
+            if (moveDirection.sqrMagnitude > 0.01f && canLaunch)
             {
                 currentDirection = moveDirection.normalized;
                 Launch(currentDirection, launchPower);

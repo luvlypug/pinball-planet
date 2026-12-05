@@ -17,7 +17,8 @@ public class BallSpawner : MonoBehaviour
     public IEnumerator SpawnBall(int randomIndex)
     {
         balls[randomIndex].SetActive(true);
-        balls[randomIndex].transform.position = new Vector3(Random.Range(-8.0f, 8.0f), transform.position.y, transform.position.z);
+        balls[randomIndex].transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        balls[randomIndex].GetComponent<Ball>().Launch(90, Random.Range(20f, 60f), false);
         balls.RemoveAt(randomIndex);
 
         if (balls.Count > 0)

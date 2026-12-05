@@ -13,6 +13,7 @@ public class PlayerBall : Ball
     [SerializeField] private RectTransform powerBarRect;
     [SerializeField] private RectTransform powerBarTailRect;
     [SerializeField] private TextMeshProUGUI pointsText;
+    [SerializeField] private GameObject abilityText;
     [SerializeField] private float abilityPower;
     [SerializeField] private float aimTimeScale;
     // [SerializeField] private float uiMargin;
@@ -35,6 +36,7 @@ public class PlayerBall : Ball
         }
 
         pointsText.text = points.ToString();
+        abilityText.SetActive(canAbility);
 
         if (isAiming && !UIManager.Instance.isPaused)
         {
@@ -55,13 +57,6 @@ public class PlayerBall : Ball
 
             powerBarRect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(launchDirection.z, launchDirection.x) * Mathf.Rad2Deg + 180);
             powerBarTailRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, (power - 1) / (maxPower - minPower) * 240 + 96);
-        }
-
-        if (GameplayManager.Instance.numEliminated >= 5)
-        {
-            UIManager.Instance.winScreen.SetActive(true);
-            UIManager.Instance.Pause();
-
         }
     }
 
