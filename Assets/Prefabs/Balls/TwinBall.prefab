@@ -313,7 +313,7 @@ MonoBehaviour:
   thinkInterval: 1
   waypoints: []
   waypointReachDistance: 2
-  twinballPrefab: {fileID: 3668818196528312746}
+  twinballPrefab: {fileID: 6989067074455477398, guid: 7f438e404ff2a7e45bd75dfbf933bf98, type: 3}
   cloneLifetime: 8
   cloneforce: 1
   abilityRange: 5

@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 
 // Midia zone
+
+//will note the waypoint system is kinda useless now but im leaving it in since it doesn't cause problems and i dont want to re-write the target pariority again
 public class TwinBall : Ball
 {
     [Header("Detection")]
@@ -23,8 +25,14 @@ public class TwinBall : Ball
     [SerializeField] private float abilityRange = 5f;
     [SerializeField] private float coolDown = 10f;
 
+    [Header("Multi-Agent Zone")]
+    [SerializeField] private float defensiveDistance = 10f;
+
+    private TwinballClone activeClone;
+    private Transform currentEnemyTarget;
+
     //Shared between parent and clone
-    private int familyID;
+    protected int familyID;
 
     //clone-specific flag
     private bool isClone = false;
@@ -38,6 +46,8 @@ public class TwinBall : Ball
         {
             familyID = Random.Range(100000, 1000000);
         }
+        //testing
+        canAbility = true;
 
         InvokeRepeating(nameof(UpdateMovement), 0f, thinkInterval);
     }
@@ -65,6 +75,7 @@ public class TwinBall : Ball
                 Launch(currentDirection, launchPower);
             }
         }
+        
     }
     //NOTE: allwaypoint stuff should not cause errors if there is no waypoints
     //moving to own method for tidyness
@@ -163,20 +174,33 @@ public class TwinBall : Ball
         //Highest priority: enemy balls
         if (closestEnemy != null)
         {
-            desiredDirection =
-                (closestEnemy.position - transform.position).normalized;
+            currentEnemyTarget = closestEnemy;
 
-            //Use ability when close enough
-            if (closestEnemyDistance <= abilityRange)
+            if (HasActiveClone())
             {
-                if (!isClone)
+                // Play defensively while clone attacks
+
+                Vector3 awayFromEnemy =
+                    (transform.position - closestEnemy.position).normalized;
+
+                desiredDirection = awayFromEnemy;
+
+                if (Vector3.Distance(transform.position,
+                    closestEnemy.position) < defensiveDistance)
                 {
-                    // Can use ability check
-                    if (canAbility)
-                    {
-                        Ability();
-                    }
+                    desiredDirection = awayFromEnemy;
                 }
+
+                activeClone.SetAttackTarget(closestEnemy);
+            }
+            else
+            {
+                desiredDirection =
+                    (closestEnemy.position - transform.position).normalized;
+            }
+            if (!HasActiveClone() && closestEnemyDistance <= abilityRange && canAbility)
+            {
+                Ability();
             }
         }
         // Second priority: points
@@ -198,51 +222,46 @@ public class TwinBall : Ball
                 (desiredDirection + avoidance.normalized * 0.75f).normalized;
         }
 
+
         return desiredDirection;
     }
 
     public override void Ability()
     {
-        if (canAbility && !UIManager.Instance.isPaused)
+        if (canAbility)
         {
             if (isClone || twinballPrefab == null)
                 return;
 
-            GameObject cloneObj =
-                Instantiate(twinballPrefab, transform.position, transform.rotation);
+            GameObject cloneObj = Instantiate(twinballPrefab, transform.position, transform.rotation);
 
-            TwinBall clone = cloneObj.GetComponent<TwinBall>();
+            TwinballClone clone = cloneObj.GetComponent<TwinballClone>();
 
             if (clone != null)
             {
-                clone.InitializeClone(familyID);
+                clone.Initialize(this,familyID,cloneLifetime);
+
+                RegisterClone(clone); //my beloved chilkd, the aim-9 missile
+
                 StartCoroutine(abilityCooldown(coolDown));
 
-                clone.isClone = true;
-                clone.canAbility = false;
+                Vector3 perpendicular = Vector3.Cross(currentDirection, Vector3.up);
 
-                // Perpendicular direction
-                Vector3 perpendicular =
-                    Vector3.Cross(currentDirection, Vector3.up);
-
-                // Fallback if moving vertically
                 if (perpendicular.sqrMagnitude < 0.01f)
                 {
-                    perpendicular =
-                        Vector3.Cross(currentDirection, Vector3.right);
+                    perpendicular = Vector3.Cross(currentDirection, Vector3.right);
                 }
 
                 perpendicular.Normalize();
 
-                clone.currentDirection = perpendicular;
-                clone.Launch(perpendicular, cloneforce);
+                clone.Launch(perpendicular,cloneforce);
             }
 
             points = 0;
             canAbility = false;
         }
     }
-
+    /* old
     private void InitializeClone(int inheritedFamilyID)
     {
         familyID = inheritedFamilyID;
@@ -250,13 +269,14 @@ public class TwinBall : Ball
 
         StartCoroutine(DestroyAfterTime());
     }
-
     private IEnumerator DestroyAfterTime()
     {
         yield return new WaitForSeconds(cloneLifetime);
 
         Destroy(gameObject);
     }
+    */
+
 
     public IEnumerator abilityCooldown(float seconds)
     {
@@ -266,11 +286,59 @@ public class TwinBall : Ball
 
         canAbility = true;
     }
+    public bool HasActiveClone()
+    {
+        return activeClone != null;
+    }
+    public void RegisterClone(TwinballClone clone)
+    {
+        activeClone = clone;
+    }
 
-    //OK to be a lil transparent. i mentioned this to another programmer friend & they gave some pointers on the waypoint stuff, but the biggest thing is this cool gizmo code ngl
-    //and yes im lkeaving this down hear and not at the top deliobrately i dont wanna give the wrong impression that i yoinked the code from them
-    //which to be fair i did try and yoinbk the code from MYSELF since i had another project use waypoints & i hoped i could just swap out the navmesh stuff with the shmovement of the ball
-    //i coulkd not but the structure ended up the same. kinda
+    public void NotifyCloneDestroyed()
+    {
+        activeClone = null;
+    }
+    //parent makes decisions for clone so this is here
+    public Transform GetClosestEnemy()
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position,
+                detectionRadius);
+
+        Transform closestEnemy = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider hit in hits)
+        {
+            if (!hit.CompareTag("Ball"))
+                continue;
+
+            if (hit.gameObject == gameObject)
+                continue;
+
+            TwinBall otherTwin =
+                hit.GetComponent<TwinBall>();
+
+            if (otherTwin != null &&
+                otherTwin.familyID == familyID)
+            {
+                continue;
+            }
+
+            float dist =
+                Vector3.Distance(
+                    transform.position,
+                    hit.transform.position);
+
+            if (dist < closestDistance)
+            {
+                closestEnemy = hit.transform;
+                closestDistance = dist;
+            }
+        }
+
+        return closestEnemy;
+    }
     private void OnDrawGizmosSelected()
     {
         //sight area
