@@ -298,9 +298,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 830a20d89dd3f4260ac61707d9d0b331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedBall
-  speed: 0
-  minPower: 0
-  maxPower: 0
+  speed: 1
+  minPower: 1
+  maxPower: 15
   face: {fileID: 0}
   faceOffsetY: 0
   faceOffsetZ: 0.5
