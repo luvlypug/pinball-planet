@@ -49,7 +49,7 @@ public class ScaredBall : Ball, IHitboxReceiver
 
     public override void Ability()
     {
-        if (canAbility && !UIManager.Instance.isPaused)
+        if (canAbility)
         {
             Vector3 blastPos = transform.position;
             Collider[] colliders = Physics.OverlapSphere(blastPos, blastRadius);

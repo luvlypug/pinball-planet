@@ -3,8 +3,7 @@ using UnityEngine;
 
 public abstract class Ball : MonoBehaviour
 {
-    [HideInInspector] public static int maxPoints = 100;
-
+    public bool isPlayer;
     public float speed;
     public float minPower;
     public float maxPower;
@@ -16,13 +15,13 @@ public abstract class Ball : MonoBehaviour
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public bool canLaunch = false;
     [HideInInspector] public bool canAbility = false;
+    [HideInInspector] public static int maxPoints = 100;
     [HideInInspector] public int points = 0;
     [HideInInspector] public Vector3 currentDirection;
     [HideInInspector] public Vector3 launchDirection;
     [HideInInspector] public float power;
     [HideInInspector] public bool isEliminated;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -38,14 +37,20 @@ public abstract class Ball : MonoBehaviour
         }
         if (collision.gameObject.tag == "Ball")
         {
-            //Vector3 pushDirection = (collision.transform.position - transform.position).normalized;
 
-            //collision.gameObject.GetComponent<Rigidbody>().AddForce(pushDirection + rb.linearVelocity * 10, ForceMode.Impulse);
+        }
+        else
+        {
+
         }
     }
 
     private void OnTriggerEnter(Collider collider)
     {
+        if (collider.gameObject.tag == "Deadzone")
+        {
+            canLaunch = false;
+        }
         if (collider.gameObject.name == "End")
         {
             if (GameplayManager.Instance.currentMode == GameplayManager.GameMode.FreeForAll)
@@ -102,11 +107,17 @@ public abstract class Ball : MonoBehaviour
     public void Launch(Vector3 launchDirection, float power, bool useCooldown = true)
     {
         rb.linearVelocity = launchDirection * power * speed;
-        //rb.AddForce(launchDirection * power * speed, ForceMode.Impulse);
 
         if (useCooldown)
         {
-            StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+            if (isPlayer)
+            {
+                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+            }
+            else
+            {
+                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
+            }
         }
     }
 
@@ -120,11 +131,17 @@ public abstract class Ball : MonoBehaviour
         Vector3 launchDirection = new Vector3(directionX, 0, directionZ);
 
         rb.linearVelocity = launchDirection * power * speed;
-        //rb.AddForce(launchDirection * power * speed, ForceMode.Impulse);
 
         if (useCooldown)
         {
-            StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+            if (isPlayer)
+            {
+                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+            }
+            else
+            {
+                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
+            }
         }
     }
 
@@ -138,7 +155,6 @@ public abstract class Ball : MonoBehaviour
 
         if (rollingDirection.magnitude > 0.1f && face != null)
         {
-            // face
             face.SetActive(gameObject.activeSelf);
             face.transform.position = transform.position + (rollingDirection * faceOffsetZ) + new Vector3(0, faceOffsetY, 0);
             Quaternion targetRotation = Quaternion.LookRotation(rollingDirection, Vector3.up);

@@ -4,39 +4,39 @@ using UnityEngine;
 // Austin's agent
 public class SwarmBall : Ball
 {
-    public int rayCount = 24;
-    public float scanDist = 20f;
+    [SerializeField] private int rayCount = 24;
+    [SerializeField] private float scanDist = 20f;
 
-    public float launchPower = 5f;
-    private Vector3 bestDirection = Vector3.forward;
+    [SerializeField] private float launchPower = 5f;
+    [SerializeField] private Vector3 bestDirection = Vector3.forward;
 
-    public float riskTolerance = 0.5f;
-    public float pointReward = 10f;
-    public float ballReward = 10f;
-    public float ballRiskWhenBuilding = 2f;
-    public float dangerRisk = 5f;
-    public float maxExpectedBallSpeed = 20f;
+    [SerializeField] private float riskTolerance = 0.5f;
+    [SerializeField] private float pointReward = 10f;
+    [SerializeField] private float ballReward = 10f;
+    [SerializeField] private float ballRiskWhenBuilding = 2f;
+    [SerializeField] private float dangerRisk = 5f;
+    [SerializeField] private float maxExpectedBallSpeed = 20f;
 
-    public float opportunityRadius = 12f;
-    public float opportunityCheckCooldown = 0.1f;
+    [SerializeField] private float opportunityRadius = 12f;
+    [SerializeField] private float opportunityCheckCooldown = 0.1f;
     private float opportunityTimer;
 
-    public float speedWeight = 0.4f;
-    public float proximityWeight = 0.3f;
-    public float clusterWeight = 0.3f;
-    public float clusterRadius = 4f;
-    public float useSwarmThreshold = 0.35f;
-    public float thresholdDecayPerSecond = 0.1f;
-    public float minThreshold = 0.1f;
-    public float swarmRange = 6f;
-    public bool debugOpportunity = false;
+    [SerializeField] private float speedWeight = 0.4f;
+    [SerializeField] private float proximityWeight = 0.3f;
+    [SerializeField] private float clusterWeight = 0.3f;
+    [SerializeField] private float clusterRadius = 4f;
+    [SerializeField] private float useSwarmThreshold = 0.35f;
+    [SerializeField] private float thresholdDecayPerSecond = 0.1f;
+    [SerializeField] private float minThreshold = 0.1f;
+    [SerializeField] private float swarmRange = 6f;
+    [SerializeField] private bool debugOpportunity = false;
 
-    public GameObject miniBallPrefab;
-    public int miniBallCount = 12;
-    public float miniBallBurstSpeed = 8f;
+    [SerializeField] private GameObject miniBallPrefab;
+    [SerializeField] private int miniBallCount = 12;
+    [SerializeField] private float miniBallBurstSpeed = 8f;
 
-    public int TotalMiniBallHits;
-    public float TotalSlowdown;
+    private int TotalMiniBallHits;
+    private float TotalSlowdown;
     private float abilityReadySince = -1f;
 
     void Update()
@@ -247,32 +247,30 @@ public class SwarmBall : Ball
 
     public override void Ability()
     {
-        if (canAbility && !UIManager.Instance.isPaused)
+        if (canAbility)
         {
-            if (miniBallPrefab == null)
+            if (miniBallPrefab != null)
             {
-                return;
-            }
-
-            for (int i = 0; i < miniBallCount; i++)
-            {
-                float angle = (360f / miniBallCount) * i * Mathf.Deg2Rad;
-                Vector3 direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
-
-                GameObject mini = Instantiate(miniBallPrefab, transform.position + direction * 0.6f, Quaternion.identity);
-
-                SwarmMiniBall miniScript = mini.GetComponent<SwarmMiniBall>();
-
-                if (miniScript != null)
+                for (int i = 0; i < miniBallCount; i++)
                 {
-                    miniScript.Init(this);
-                }
+                    float angle = (360f / miniBallCount) * i * Mathf.Deg2Rad;
+                    Vector3 direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
 
-                Rigidbody miniRb = mini.GetComponent<Rigidbody>();
+                    GameObject mini = Instantiate(miniBallPrefab, transform.position + direction * 0.6f, Quaternion.identity);
 
-                if (miniRb != null)
-                {
-                    miniRb.linearVelocity = direction * miniBallBurstSpeed;
+                    SwarmMiniBall miniScript = mini.GetComponent<SwarmMiniBall>();
+
+                    if (miniScript != null)
+                    {
+                        miniScript.Init(this);
+                    }
+
+                    Rigidbody miniRb = mini.GetComponent<Rigidbody>();
+
+                    if (miniRb != null)
+                    {
+                        miniRb.linearVelocity = direction * miniBallBurstSpeed;
+                    }
                 }
             }
 

@@ -388,6 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74e48c54256ccee449ed5d7d7f092c5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBall
+  isPlayer: 1
   speed: 1
   minPower: 1
   maxPower: 15
@@ -432,6 +433,7 @@ MonoBehaviour:
   isPlayer: 0
   inDeadzone: 0
   totalPointsEarned: 0
+  knocks: 0
   lastHitter: {fileID: 0}
   lastHitTime: 0
   chosenPickup: {fileID: 0}

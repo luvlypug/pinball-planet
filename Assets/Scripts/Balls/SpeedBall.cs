@@ -172,7 +172,7 @@ public class SpeedBall : Ball
 
     public override void Ability()
     {
-        if (canAbility && !UIManager.Instance.isPaused)
+        if (canAbility)
         {
             launchPower += 10f;
             Debug.Log("speed ball is speeding up!");

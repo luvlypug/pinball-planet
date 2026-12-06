@@ -149,7 +149,7 @@ public class HopBall : Ball
 
     public override void Ability() 
     {
-        if (canAbility && !UIManager.Instance.isPaused)
+        if (canAbility)
         {
             rb.linearVelocity = Vector3.up * hopForce;
 
