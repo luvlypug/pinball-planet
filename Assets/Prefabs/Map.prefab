@@ -2737,6 +2737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spawn Flipper
       objectReference: {fileID: 0}
+    - target: {fileID: 2402725484605887439, guid: ee18f60685d685a47bc4827a786bcc10, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 3316622716912220111, guid: ee18f60685d685a47bc4827a786bcc10, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3

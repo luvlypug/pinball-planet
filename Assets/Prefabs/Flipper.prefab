@@ -110,6 +110,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Flipper Model
       objectReference: {fileID: 0}
+    - target: {fileID: 2677944422900886320, guid: c04048c61b86a074781b215217f30811, type: 3}
+      propertyPath: m_TagString
+      value: Point
+      objectReference: {fileID: 0}
     - target: {fileID: 3059853531906543408, guid: c04048c61b86a074781b215217f30811, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.06

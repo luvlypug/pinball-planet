@@ -234,7 +234,7 @@ public class PlayerBall : Ball
 
     private void ToggleTrailIntensity()
     {
-        currentTrailIntensity = 7 - currentTrailIntensity;
+        currentTrailIntensity = 8 - currentTrailIntensity;
         float factor = Mathf.Pow(2f, currentTrailIntensity);
 
         Color finalColor = new Color(
