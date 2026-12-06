@@ -119,6 +119,53 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &10991858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 10991860}
+  - component: {fileID: 10991859}
+  m_Layer: 0
+  m_Name: MatchHUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &10991859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10991858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef16c6ddbbdb131409710a268e5de54e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MatchHUD
+  match: {fileID: 6666398256436964974}
+  showDetails: 1
+  panelWidth: 400
+--- !u!4 &10991860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10991858}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 678.75, y: 394.24997, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 309583465}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &309583465 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
@@ -427,7 +474,7 @@ MonoBehaviour:
   - {fileID: 7506453251393937813}
   - {fileID: 1793391604188608093}
   respawnDelay: 3
-  respawnsPerBall: 2
+  respawnsPerBall: 3
   gutterKnockBonus: 50
   gutterCreditWindow: 3
   auctionCooldown: 4
@@ -436,6 +483,9 @@ MonoBehaviour:
   endgameWindow: 30
   endgameAssignCooldown: 3
   redirectLosers: 1
+  tintBalls: 0
+  teamColor: {r: 0.8496097, g: 0.09952123, b: 0.8553459, a: 1}
+  displayName: Team
   members: []
   bonusPoints: 0
   enemyGutterKnocks: 0
@@ -489,8 +539,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   matchRunning: 0
+  matchOver: 0
   TimeRemaining: 0
   winner: {fileID: 0}
+  resultText: 
 --- !u!1 &7022124870954108617
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +670,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 30
       addedObject: {fileID: 7145214889803541231}
+    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 10991860}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
 --- !u!114 &7032553082153656120
@@ -638,7 +693,7 @@ MonoBehaviour:
   - {fileID: 4911986785084336174}
   - {fileID: 1177271572321678665}
   respawnDelay: 3
-  respawnsPerBall: 2
+  respawnsPerBall: 3
   gutterKnockBonus: 50
   gutterCreditWindow: 3
   auctionCooldown: 4
@@ -647,6 +702,9 @@ MonoBehaviour:
   endgameWindow: 30
   endgameAssignCooldown: 3
   redirectLosers: 1
+  tintBalls: 0
+  teamColor: {r: 0.1864832, g: 0.84276724, b: 0.124559864, a: 1}
+  displayName: Team
   members: []
   bonusPoints: 0
   enemyGutterKnocks: 0

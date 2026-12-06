@@ -18,6 +18,9 @@ public class TeamManager : MonoBehaviour
     public float endgameWindow = 30f;
     public float endgameAssignCooldown = 3f;
     public bool redirectLosers = true;
+    public bool tintBalls = false;
+    public Color teamColor = Color.white;
+    public string displayName = "Team";
 
     public List<TeamMember> members = new List<TeamMember>();
 
@@ -32,6 +35,7 @@ public class TeamManager : MonoBehaviour
     private Dictionary<TeamMember, Transform> claims = new Dictionary<TeamMember, Transform>();
     private Dictionary<TeamMember, int> respawnsLeft = new Dictionary<TeamMember, int>();
     private Dictionary<TeamMember, float> auctionedUntil = new Dictionary<TeamMember, float>();
+    private HashSet<TeamMember> respawning = new HashSet<TeamMember>();
     private int pendingRespawns;
     private float nextEndgameAssign;
 
@@ -57,14 +61,14 @@ public class TeamManager : MonoBehaviour
     {
         get
         {
-            if (pendingRespawns > 0)
+            if (pendingRespawns > 0 || members.Count == 0)
             {
                 return true;
             }
 
             foreach (TeamMember member in members)
             {
-                if (member != null && member.IsActive)
+                if (member != null && (member.ball == null || !member.ball.isEliminated))
                 {
                     return true;
                 }
@@ -72,6 +76,17 @@ public class TeamManager : MonoBehaviour
 
             return false;
         }
+    }
+
+    public int RespawnsLeft(TeamMember member)
+    {
+        int left;
+        return respawnsLeft.TryGetValue(member, out left) ? left : 0;
+    }
+
+    public bool IsRespawning(TeamMember member)
+    {
+        return respawning.Contains(member);
     }
 
     public void Setup(MatchManager matchManager, TeamManager opposingTeam)
@@ -82,6 +97,7 @@ public class TeamManager : MonoBehaviour
         claims.Clear();
         respawnsLeft.Clear();
         auctionedUntil.Clear();
+        respawning.Clear();
         pendingRespawns = 0;
         nextEndgameAssign = 0f;
         bonusPoints = 0;
@@ -112,6 +128,16 @@ public class TeamManager : MonoBehaviour
         int index = members.Count;
         members.Add(member);
         respawnsLeft[member] = respawnsPerBall;
+
+        if (tintBalls)
+        {
+            Renderer tint = ball.GetComponentInChildren<Renderer>(true);
+
+            if (tint != null)
+            {
+                tint.material.color = teamColor;
+            }
+        }
 
         PlaceAtSpawn(member, index);
         return member;
@@ -156,12 +182,36 @@ public class TeamManager : MonoBehaviour
         {
             respawnsLeft[member]--;
             pendingRespawns++;
+            respawning.Add(member);
             StartCoroutine(Respawn(member));
         }
+
+        Debug.Log("[" + Time.time.ToString("F1") + "s] TeamManager " + teamId + ": " + member.name + " eliminated, respawns left " + RespawnsLeft(member) + ", pending respawns " + pendingRespawns + ", team has balls left " + HasBallsLeft);
+
+        ResetPlayerAim(member);
 
         if (match != null)
         {
             match.CheckEnd();
+        }
+    }
+
+    private void ResetPlayerAim(TeamMember member)
+    {
+        PlayerBall playerBall = member.ball as PlayerBall;
+
+        if (playerBall == null || UIManager.Instance == null)
+        {
+            return;
+        }
+
+        try
+        {
+            playerBall.OnCancelLaunch();
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning("TeamManager: could not reset the player's aim state: " + exception.Message);
         }
     }
 
@@ -183,11 +233,22 @@ public class TeamManager : MonoBehaviour
 
     private IEnumerator Respawn(TeamMember member)
     {
-        yield return new WaitForSeconds(respawnDelay);
+        float waited = 0f;
+
+        while (waited < respawnDelay)
+        {
+            if (UIManager.Instance == null || !UIManager.Instance.isPaused)
+            {
+                waited += Time.unscaledDeltaTime;
+            }
+
+            yield return null;
+        }
 
         if (match != null && !match.matchRunning)
         {
             pendingRespawns--;
+            respawning.Remove(member);
             yield break;
         }
 
@@ -201,6 +262,7 @@ public class TeamManager : MonoBehaviour
 
         PlaceAtSpawn(member, members.IndexOf(member));
         ball.gameObject.SetActive(true);
+        Debug.Log("[" + Time.time.ToString("F1") + "s] TeamManager " + teamId + ": " + member.name + " respawned at " + member.transform.position);
 
         if (ball.GetType().Name == "TwinBall")
         {
@@ -208,6 +270,7 @@ public class TeamManager : MonoBehaviour
             ball.SendMessage("Start", SendMessageOptions.DontRequireReceiver);
         }
 
+        respawning.Remove(member);
         pendingRespawns--;
     }
 

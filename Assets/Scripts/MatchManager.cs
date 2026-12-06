@@ -17,8 +17,10 @@ public class MatchManager : MonoBehaviour
     public UnityEvent onMatchEnded;
 
     public bool matchRunning;
+    public bool matchOver;
     public float TimeRemaining;
     public TeamManager winner;
+    public string resultText = "";
 
     private float adoptTimer;
 
@@ -42,11 +44,9 @@ public class MatchManager : MonoBehaviour
             return;
         }
 
-        BallSpawner spawner = FindFirstObjectByType<BallSpawner>();
-
-        if (spawner != null && spawner.enabled)
+        if (GameplayManager.Instance != null && GameplayManager.Instance.currentMode != GameplayManager.GameMode.Team)
         {
-            Debug.LogWarning("MatchManager: BallSpawner is enabled and will move balls away from the team spawn points");
+            Debug.LogWarning("MatchManager: GameplayManager.currentMode is not Team in this scene, so the free-for-all BallSpawner logic may interfere");
         }
 
         TeamManager.Pickups.Clear();
@@ -60,6 +60,9 @@ public class MatchManager : MonoBehaviour
                 TeamManager.Pickups.Add(pickup.transform);
             }
         }
+
+        teamA.displayName = "Team A";
+        teamB.displayName = "Team B";
 
         teamA.Setup(this, teamB);
         teamB.Setup(this, teamA);
@@ -81,9 +84,16 @@ public class MatchManager : MonoBehaviour
             }
         }
 
+        if (teamA.members.Count == 0 || teamB.members.Count == 0)
+        {
+            Debug.LogWarning("MatchManager: a team has no balls (Team A " + teamA.members.Count + ", Team B " + teamB.members.Count + "). Check the Player slot, the Ai Balls list, and aiOnPlayerTeam");
+        }
+
         winner = null;
+        resultText = "";
         TimeRemaining = matchLength;
         adoptTimer = 0f;
+        matchOver = false;
         matchRunning = true;
 
         ActivateAll();
@@ -123,15 +133,15 @@ public class MatchManager : MonoBehaviour
 
             if (teamA.Score > teamB.Score)
             {
-                EndMatch(teamA);
+                EndMatch(teamA, "time ran out");
             }
             else if (teamB.Score > teamA.Score)
             {
-                EndMatch(teamB);
+                EndMatch(teamB, "time ran out");
             }
             else
             {
-                EndMatch(null);
+                EndMatch(null, "time ran out with tied scores");
             }
         }
     }
@@ -145,11 +155,11 @@ public class MatchManager : MonoBehaviour
 
         if (!teamA.HasBallsLeft)
         {
-            EndMatch(teamB);
+            EndMatch(teamB, "Team A has no balls or respawns left");
         }
         else if (!teamB.HasBallsLeft)
         {
-            EndMatch(teamA);
+            EndMatch(teamA, "Team B has no balls or respawns left");
         }
     }
 
@@ -206,13 +216,14 @@ public class MatchManager : MonoBehaviour
         return all;
     }
 
-    void EndMatch(TeamManager winningTeam)
+    void EndMatch(TeamManager winningTeam, string reason)
     {
         matchRunning = false;
+        matchOver = true;
         winner = winningTeam;
+        resultText = winningTeam == null ? "Draw" : winningTeam.displayName + " wins";
 
-        string result = winningTeam == null ? "Draw" : "Team " + winningTeam.teamId + " wins";
-        Debug.Log("Match over: " + result + " | A " + teamA.Score + " B " + teamB.Score);
+        Debug.Log("Match over (" + reason + "): " + resultText + " | A " + teamA.Score + " B " + teamB.Score);
 
         if (showResultScreens && UIManager.Instance != null)
         {

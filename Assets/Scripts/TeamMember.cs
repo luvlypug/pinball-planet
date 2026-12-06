@@ -10,6 +10,7 @@ public class TeamMember : MonoBehaviour
     public bool isPlayer;
     public bool inDeadzone;
     public int totalPointsEarned;
+    public int knocks;
 
     public TeamMember lastHitter;
     public float lastHitTime;
@@ -28,6 +29,7 @@ public class TeamMember : MonoBehaviour
     public float pickupInferRadius = 12f;
 
     private float reportTimer;
+    private bool warnedPower;
 
     public bool IsActive
     {
@@ -153,6 +155,17 @@ public class TeamMember : MonoBehaviour
     {
         if (isPlayer || isTemporary || !ball.canLaunch || ball.rb == null)
         {
+            return;
+        }
+
+        if (ball.maxPower <= ball.minPower)
+        {
+            if (!warnedPower)
+            {
+                warnedPower = true;
+                Debug.LogWarning(name + ": maxPower must be greater than minPower in the Inspector, team launches are skipped for this ball", this);
+            }
+
             return;
         }
 
