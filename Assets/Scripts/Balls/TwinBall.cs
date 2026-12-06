@@ -149,7 +149,7 @@ public class TwinBall : Ball
             }
 
             //Priority 2: Avoid Danger
-            if (hit.CompareTag("Danger"))
+            if (hit.CompareTag("Danger") || hit.CompareTag("Deadzone"))
             {
                 avoidance +=
                     (transform.position - hit.transform.position).normalized /

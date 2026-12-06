@@ -125,7 +125,7 @@ public class HopBall : Ball
                 } 
                 
                 // danger = bad 
-                if (hit.collider.CompareTag("Danger"))
+                if (hit.collider.CompareTag("Danger") || hit.collider.CompareTag("Deadzone"))
                 { 
                     risk += 20f / Mathf.Max(hit.distance, 1f); 
                 }

@@ -49,11 +49,6 @@ public class SwarmBall : Ball
             canAbility = true;
         }
 
-        if (isEliminated)
-        {
-            return;
-        }
-
         if (canAbility && abilityReadySince < 0f)
         {
             abilityReadySince = Time.time;
@@ -76,64 +71,62 @@ public class SwarmBall : Ball
 
     void CheckOpportunity()
     {
-        if (!canAbility)
+        if (canAbility)
         {
-            return;
-        }
+            Collider[] hits = Physics.OverlapSphere(transform.position, opportunityRadius);
+            List<Ball> targets = new List<Ball>();
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, opportunityRadius);
-        List<Ball> targets = new List<Ball>();
-
-        foreach (Collider hit in hits)
-        {
-            Ball other = hit.GetComponentInParent<Ball>();
-
-            if (other == null || other == this || other.isEliminated || other.rb == null || targets.Contains(other))
+            foreach (Collider hit in hits)
             {
-                continue;
+                Ball other = hit.GetComponentInParent<Ball>();
+
+                if (other == null || other == this || other.isEliminated || other.rb == null || targets.Contains(other))
+                {
+                    continue;
+                }
+
+                targets.Add(other);
             }
 
-            targets.Add(other);
-        }
+            if (targets.Count == 0)
+            {
+                if (debugOpportunity)
+                {
+                    Debug.Log("Swarm: ability ready but no opposing balls in radius");
+                }
 
-        if (targets.Count == 0)
-        {
+                return;
+            }
+
+            float bestUtility = 0f;
+            float bestDistance = float.MaxValue;
+
+            foreach (Ball target in targets)
+            {
+                float distance = FlatDistance(transform.position, target.transform.position);
+                float utility = TargetUtility(target, distance, targets);
+
+                if (utility > bestUtility)
+                {
+                    bestUtility = utility;
+                    bestDistance = distance;
+                }
+            }
+
+            float heldFor = Time.time - abilityReadySince;
+            float threshold = Mathf.Max(minThreshold, useSwarmThreshold - heldFor * thresholdDecayPerSecond);
+
             if (debugOpportunity)
             {
-                Debug.Log("Swarm: ability ready but no opposing balls in radius");
+                Debug.Log("Swarm: utility " + bestUtility + " threshold " + threshold + " distance " + bestDistance);
             }
 
-            return;
-        }
-
-        float bestUtility = 0f;
-        float bestDistance = float.MaxValue;
-
-        foreach (Ball target in targets)
-        {
-            float distance = FlatDistance(transform.position, target.transform.position);
-            float utility = TargetUtility(target, distance, targets);
-
-            if (utility > bestUtility)
+            if (bestUtility >= threshold && bestDistance <= swarmRange)
             {
-                bestUtility = utility;
-                bestDistance = distance;
-            }
-        }
-
-        float heldFor = Time.time - abilityReadySince;
-        float threshold = Mathf.Max(minThreshold, useSwarmThreshold - heldFor * thresholdDecayPerSecond);
-
-        if (debugOpportunity)
-        {
-            Debug.Log("Swarm: utility " + bestUtility + " threshold " + threshold + " distance " + bestDistance);
-        }
-
-        if (bestUtility >= threshold && bestDistance <= swarmRange)
-        {
-            if (canAbility)
-            {
-                Ability();
+                if (canAbility)
+                {
+                    Ability();
+                }
             }
         }
     }
@@ -222,7 +215,7 @@ public class SwarmBall : Ball
                         risk += ballRiskWhenBuilding / dist;
                     }
                 }
-                else if (col.CompareTag("Deadzone") || col.gameObject.name == "End")
+                else if (col.CompareTag("Danger") || col.CompareTag("Deadzone"))
                 {
                     risk += dangerRisk / dist;
                 }
@@ -272,13 +265,13 @@ public class SwarmBall : Ball
                         miniRb.linearVelocity = direction * miniBallBurstSpeed;
                     }
                 }
-            }
 
             Debug.Log("Swarm ball used swarm!");
 
             points = 0;
             canAbility = false;
             abilityReadySince = -1f;
+            }
         }
     }
 
