@@ -388,13 +388,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 964f25f803ea0ae4b8c682adb82bd951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmAgent
+  isPlayer: 0
   speed: 1.2
   minPower: 5
   maxPower: 10
+  outlineRenderer: {fileID: 2159295023172066623}
   face: {fileID: 0}
   faceOffsetY: 0.05
   faceOffsetZ: 0.5
   rb: {fileID: 0}
+  inDeadzone: 0
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -404,7 +407,6 @@ MonoBehaviour:
   isEliminated: 0
   rayCount: 24
   scanDist: 20
-  launchPower: 5
   riskTolerance: 0.5
   pointReward: 10
   ballReward: 10
@@ -425,8 +427,6 @@ MonoBehaviour:
   miniBallPrefab: {fileID: 7955654951527896647, guid: 274fb30a887fb3b4a957e53f635a7312, type: 3}
   miniBallCount: 12
   miniBallBurstSpeed: 8
-  TotalMiniBallHits: 0
-  TotalSlowdown: 0
 --- !u!114 &-4782805524810889376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,9 +443,8 @@ MonoBehaviour:
   team: {fileID: 0}
   teamId: 1
   isTemporary: 0
-  isPlayer: 0
-  inDeadzone: 0
   totalPointsEarned: 0
+  knocks: 0
   lastHitter: {fileID: 0}
   lastHitTime: 0
   chosenPickup: {fileID: 0}

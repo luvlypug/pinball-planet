@@ -968,7 +968,7 @@ GameObject:
   - component: {fileID: 7145214889803541231}
   - component: {fileID: 7032553082153656120}
   m_Layer: 0
-  m_Name: Team Mars
+  m_Name: Team Mars Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1032,7 +1032,7 @@ GameObject:
   - component: {fileID: 1580967947416334047}
   - component: {fileID: 5058811545682592848}
   m_Layer: 0
-  m_Name: Team Venus
+  m_Name: Team Venus Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1117,6 +1117,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d370581606bbe4db225e144608312c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchManager
+  teamOutlineMaterials:
+  - {fileID: 2100000, guid: 0055d1db42435b7489371bebeb6f8832, type: 2}
+  - {fileID: 2100000, guid: 5b6cf01293a51ee4caacc37e6207c52f, type: 2}
+  teamColors:
+  - {r: 1, g: 0.80155236, b: 0.6313726, a: 1}
+  - {r: 0.7610062, g: 0.18767104, b: 0.0981171, a: 1}
   player: {fileID: 2133091291}
   aiBalls:
   - {fileID: 7029565390996023061}
@@ -1292,19 +1298,19 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-      insertIndex: 27
-      addedObject: {fileID: 2594367803728188737}
-    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 28
-      addedObject: {fileID: 10991860}
-    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-      insertIndex: 29
       addedObject: {fileID: 584410978044516121}
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      insertIndex: 29
+      addedObject: {fileID: 10991860}
+    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 30
-      addedObject: {fileID: 1580967947416334047}
+      addedObject: {fileID: 2594367803728188737}
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 31
+      addedObject: {fileID: 1580967947416334047}
+    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      insertIndex: 32
       addedObject: {fileID: 7145214889803541231}
     - targetCorrespondingSourceObject: {fileID: 6376107954001055664, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 0

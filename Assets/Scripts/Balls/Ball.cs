@@ -8,7 +8,9 @@ public abstract class Ball : MonoBehaviour
     public float minPower;
     public float maxPower;
 
-    [SerializeField] private GameObject face;
+    public Renderer outlineRenderer;
+    public GameObject face;
+
     [SerializeField] private float faceOffsetY;
     [SerializeField] private float faceOffsetZ;
 

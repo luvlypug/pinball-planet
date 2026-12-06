@@ -341,13 +341,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bbc24a71391978458f44e7122e5d367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScaredBall
+  isPlayer: 0
   speed: 1
   minPower: 1
   maxPower: 15
+  outlineRenderer: {fileID: 7610768424682063531}
   face: {fileID: 0}
   faceOffsetY: 0.1
   faceOffsetZ: 0.5
   rb: {fileID: 0}
+  inDeadzone: 0
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -373,9 +376,8 @@ MonoBehaviour:
   team: {fileID: 0}
   teamId: 1
   isTemporary: 0
-  isPlayer: 0
-  inDeadzone: 0
   totalPointsEarned: 0
+  knocks: 0
   lastHitter: {fileID: 0}
   lastHitTime: 0
   chosenPickup: {fileID: 0}

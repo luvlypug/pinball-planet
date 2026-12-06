@@ -387,10 +387,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12fa5d2c7a709534db66cba59e0b6419, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TwinballClone
+  isPlayer: 0
   speed: 1
   minPower: 1
   maxPower: 10
+  outlineRenderer: {fileID: 563230199529424671}
+  face: {fileID: 0}
+  faceOffsetY: 0
+  faceOffsetZ: 0
   rb: {fileID: 0}
+  inDeadzone: 0
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -399,4 +405,3 @@ MonoBehaviour:
   power: 0
   isEliminated: 0
   thinkInterval: 0.5
-  launchPower: 10

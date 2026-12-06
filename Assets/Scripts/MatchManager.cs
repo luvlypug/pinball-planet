@@ -4,6 +4,9 @@ using UnityEngine.Events;
 
 public class MatchManager : MonoBehaviour
 {
+    [SerializeField] private List<Material> teamOutlineMaterials;
+    [SerializeField][ColorUsage(true)] private List<Color> teamColors;
+
     public PlayerBall player;
     public List<Ball> aiBalls = new List<Ball>();
     public TeamManager teamA;
@@ -77,10 +80,14 @@ public class MatchManager : MonoBehaviour
             if (i < aiOnPlayerTeam)
             {
                 teamA.Register(pool[i]);
+                pool[i].outlineRenderer.material = teamOutlineMaterials[0];
+                pool[i].face.GetComponent<SpriteRenderer>().color = teamColors[0];
             }
             else
             {
                 teamB.Register(pool[i]);
+                pool[i].outlineRenderer.material = teamOutlineMaterials[1];
+                pool[i].face.GetComponent<SpriteRenderer>().color = teamColors[1];
             }
         }
 

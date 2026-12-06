@@ -298,13 +298,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e104f48148faea44098113daaa36d064, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Twinball
+  isPlayer: 0
   speed: 1
   minPower: 1
   maxPower: 10
+  outlineRenderer: {fileID: 2244189742257203029}
   face: {fileID: 0}
   faceOffsetY: 0.05
   faceOffsetZ: 0.5
   rb: {fileID: 0}
+  inDeadzone: 0
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -313,7 +316,6 @@ MonoBehaviour:
   power: 0
   isEliminated: 0
   detectionRadius: 15
-  launchPower: 10
   thinkInterval: 1
   waypoints: []
   waypointReachDistance: 2
@@ -339,9 +341,8 @@ MonoBehaviour:
   team: {fileID: 0}
   teamId: 0
   isTemporary: 0
-  isPlayer: 0
-  inDeadzone: 0
   totalPointsEarned: 0
+  knocks: 0
   lastHitter: {fileID: 0}
   lastHitTime: 0
   chosenPickup: {fileID: 0}

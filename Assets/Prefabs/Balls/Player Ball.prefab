@@ -392,10 +392,12 @@ MonoBehaviour:
   speed: 1
   minPower: 1
   maxPower: 15
+  outlineRenderer: {fileID: 6915541275277083919}
   face: {fileID: 0}
   faceOffsetY: 0
   faceOffsetZ: 0.5
   rb: {fileID: 0}
+  inDeadzone: 0
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -433,8 +435,6 @@ MonoBehaviour:
   team: {fileID: 0}
   teamId: 0
   isTemporary: 0
-  isPlayer: 0
-  inDeadzone: 0
   totalPointsEarned: 0
   knocks: 0
   lastHitter: {fileID: 0}
