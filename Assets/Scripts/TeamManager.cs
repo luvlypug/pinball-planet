@@ -256,7 +256,7 @@ public class TeamManager : MonoBehaviour
 
         ball.isEliminated = false;
         ball.canLaunch = true;
-        member.inDeadzone = false;
+        member.ball.inDeadzone = false;
         member.harassTarget = null;
         member.assignedPickup = null;
 
@@ -351,7 +351,7 @@ public class TeamManager : MonoBehaviour
             loser = member;
         }
 
-        if (redirectLosers && !loser.isPlayer)
+        if (redirectLosers && !loser.ball.isPlayer)
         {
             Transform alternative = FindUnclaimedPickup(loser);
 
@@ -432,7 +432,7 @@ public class TeamManager : MonoBehaviour
 
         foreach (TeamMember member in members)
         {
-            if (member == null || member.isPlayer || !member.IsActive)
+            if (member == null || member.ball.isPlayer || !member.IsActive)
             {
                 continue;
             }
@@ -474,7 +474,7 @@ public class TeamManager : MonoBehaviour
 
         foreach (TeamMember enemy in opponent.members)
         {
-            if (enemy != null && enemy.IsActive && enemy.inDeadzone)
+            if (enemy != null && enemy.IsActive && enemy.ball.inDeadzone)
             {
                 result.Add(enemy);
             }
@@ -501,7 +501,7 @@ public class TeamManager : MonoBehaviour
 
             foreach (TeamMember member in members)
             {
-                if (member == null || member.isPlayer || !member.WillingToAttackNearGutter())
+                if (member == null || member.ball.isPlayer || !member.WillingToAttackNearGutter())
                 {
                     continue;
                 }

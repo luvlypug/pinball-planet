@@ -7,8 +7,6 @@ public class TeamMember : MonoBehaviour
     public TeamManager team;
     public int teamId = -1;
     public bool isTemporary;
-    public bool isPlayer;
-    public bool inDeadzone;
     public int totalPointsEarned;
     public int knocks;
 
@@ -38,7 +36,7 @@ public class TeamMember : MonoBehaviour
 
     public bool HasHarassTarget
     {
-        get { return harassTarget != null && harassTarget.IsActive && harassTarget.inDeadzone && Time.time < harassUntil; }
+        get { return harassTarget != null && harassTarget.IsActive && harassTarget.ball.inDeadzone && Time.time < harassUntil; }
     }
 
     public bool IsTeammate(TeamMember other)
@@ -54,7 +52,6 @@ public class TeamMember : MonoBehaviour
     void Awake()
     {
         ball = GetComponent<Ball>();
-        isPlayer = ball is PlayerBall;
     }
 
     void Update()
@@ -87,13 +84,13 @@ public class TeamMember : MonoBehaviour
         report.canAbility = ball.canAbility;
         report.chosenPickup = InferPickup();
         report.willingToAttack = WillingToAttackNearGutter();
-        report.inDeadzone = inDeadzone;
+        report.inDeadzone = ball.inDeadzone;
         return report;
     }
 
     public bool WillingToAttackNearGutter()
     {
-        return IsActive && !inDeadzone && ball.canLaunch;
+        return IsActive && !ball.inDeadzone && ball.canLaunch;
     }
 
     Transform InferPickup()
@@ -153,7 +150,7 @@ public class TeamMember : MonoBehaviour
 
     void ApplyTeamAction()
     {
-        if (isPlayer || isTemporary || !ball.canLaunch || ball.rb == null)
+        if (ball.isPlayer || isTemporary || !ball.canLaunch || ball.rb == null)
         {
             return;
         }
@@ -237,20 +234,10 @@ public class TeamMember : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.tag == "Deadzone")
-        {
-            inDeadzone = true;
-        }
-    }
-
     void OnTriggerExit(Collider other)
     {
         if (other.gameObject.tag == "Deadzone")
         {
-            inDeadzone = false;
-
             if (team != null && ball != null && !ball.isEliminated && !isTemporary)
             {
                 team.ReportEscaped(this);
@@ -260,7 +247,7 @@ public class TeamMember : MonoBehaviour
 
     void OnDisable()
     {
-        inDeadzone = false;
+        ball.inDeadzone = false;
 
         if (team != null && ball != null && ball.isEliminated && !isTemporary)
         {

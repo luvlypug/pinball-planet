@@ -95,7 +95,7 @@ public class MatchHUD : MonoBehaviour
     {
         foreach (TeamMember member in group.members)
         {
-            if (member != null && member.isPlayer)
+            if (member != null && member.ball.isPlayer)
             {
                 return true;
             }
@@ -111,7 +111,7 @@ public class MatchHUD : MonoBehaviour
             return "  missing";
         }
 
-        string label = member.isPlayer ? "Player" : member.name;
+        string label = member.ball.isPlayer ? "Player" : member.name;
         string state;
 
         if (member.ball == null)

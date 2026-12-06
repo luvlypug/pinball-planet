@@ -8,7 +8,6 @@ public class HopBall : Ball
     // movement stuff 
     [SerializeField] private int rayCount = 24; 
     [SerializeField] private float scanDistance = 20f; 
-    [SerializeField] private float launchInterval = 3f; 
 
     // detect the threats
     [SerializeField] private float threatRadius = 10f; 
