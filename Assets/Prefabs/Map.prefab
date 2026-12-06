@@ -2568,7 +2568,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 289702175477568393, guid: 264c86fe5bb6444a5b755ec3df8f2e78, type: 3}
       propertyPath: m_Name
-      value: SpeedBall
+      value: Speed Ball
       objectReference: {fileID: 0}
     - target: {fileID: 289702175477568393, guid: 264c86fe5bb6444a5b755ec3df8f2e78, type: 3}
       propertyPath: m_IsActive
@@ -3810,7 +3810,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9216767082803303603, guid: 182f0d06b5354f0428a7ad11dfd3869a, type: 3}
       propertyPath: m_Name
-      value: SwarmBall
+      value: Swarm Ball
       objectReference: {fileID: 0}
     - target: {fileID: 9216767082803303603, guid: 182f0d06b5354f0428a7ad11dfd3869a, type: 3}
       propertyPath: m_IsActive
