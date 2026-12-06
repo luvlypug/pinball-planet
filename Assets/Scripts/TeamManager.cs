@@ -2,31 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AgentReport
-{
-    public TeamMember member;
-    public Vector3 position;
-    public bool canAbility;
-    public Transform chosenPickup;
-    public bool willingToAttack;
-    public bool inDeadzone;
-}
-
-public class TeamUpdate
-{
-    public List<TeamMember> teammates = new List<TeamMember>();
-    public List<TeamMember> gutterEnemies = new List<TeamMember>();
-    public Dictionary<TeamMember, Transform> claims = new Dictionary<TeamMember, Transform>();
-    public int teamPoints;
-    public float timeRemaining;
-    public bool focusOnPoints;
-
-    public bool IsClaimed(Transform pickup)
-    {
-        return claims.ContainsValue(pickup);
-    }
-}
-
 public class TeamManager : MonoBehaviour
 {
     public static List<Transform> Pickups = new List<Transform>();

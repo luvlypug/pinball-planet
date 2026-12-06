@@ -46,32 +46,48 @@ public abstract class Ball : MonoBehaviour
 
     private void OnTriggerEnter(Collider collider)
     {
+        if (collider.gameObject.name == "End")
+        {
+            if (GameplayManager.Instance.currentMode == GameplayManager.GameMode.FreeForAll)
+            {
+                isEliminated = true;
+
+
+                if (gameObject.name == "Player Ball")
+                {
+                    UIManager.Instance.loseScreen.SetActive(true);
+                    UIManager.Instance.Pause();
+                }
+                else
+                {
+                    GameplayManager.Instance.numEliminated++;
+
+                    if (GameplayManager.Instance.numEliminated >= 5)
+                    {
+                        UIManager.Instance.winScreen.SetActive(true);
+                        UIManager.Instance.Pause();
+                    }
+                }
+            }
+            else if (GameplayManager.Instance.currentMode == GameplayManager.GameMode.Team)
+            {
+                BallSpawner.Instance.balls.Add(gameObject);
+                if (BallSpawner.Instance.spawningBall == null)
+                {
+                    BallSpawner.Instance.spawningBall = StartCoroutine(BallSpawner.Instance.RespawnBall());
+                }
+            }
+
+            face.SetActive(false);
+            gameObject.SetActive(false);
+        }
+    }
+
+    private void OnTriggerStay(Collider collider)
+    {
         if (collider.gameObject.tag == "Deadzone")
         {
             canLaunch = false;
-        }
-
-        if (collider.gameObject.name == "End")
-        {
-            isEliminated = true;
-            face.SetActive(false);
-            gameObject.SetActive(false);
-
-            if(this.gameObject.name == "Player Ball")
-            {
-                UIManager.Instance.loseScreen.SetActive(true);
-                UIManager.Instance.Pause();
-            }
-            else
-            {
-                GameplayManager.Instance.numEliminated++;
-
-                if (GameplayManager.Instance.numEliminated >= 5)
-                {
-                    UIManager.Instance.winScreen.SetActive(true);
-                    UIManager.Instance.Pause();
-                }
-            }
         }
     }
 

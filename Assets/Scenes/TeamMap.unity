@@ -124,6 +124,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
   m_PrefabInstance: {fileID: 7029565390996023056}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &566622082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7138794605499030956, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &827594334 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 884012615742881427, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
@@ -162,18 +167,23 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 829360339581302300, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
   m_PrefabInstance: {fileID: 7029565390996023056}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 566622082}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3803fd3ec498f874d831753f1405ac8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HopBall
+--- !u!1 &1847667029 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3343763272176426038, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2133091291 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1751795663042434199, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
   m_PrefabInstance: {fileID: 7029565390996023056}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1847667029}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74e48c54256ccee449ed5d7d7f092c5e, type: 3}
@@ -314,7 +324,7 @@ GameObject:
   - component: {fileID: 7145214889803541231}
   - component: {fileID: 7032553082153656120}
   m_Layer: 0
-  m_Name: Team B
+  m_Name: Team Mars
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -378,7 +388,7 @@ GameObject:
   - component: {fileID: 1580967947416334047}
   - component: {fileID: 5058811545682592848}
   m_Layer: 0
-  m_Name: Team A
+  m_Name: Team Venus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -553,21 +563,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Map
       objectReference: {fileID: 0}
+    - target: {fileID: 8524109188210982666, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      propertyPath: balls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524109188210982666, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      propertyPath: 'balls.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1847667029}
+    - target: {fileID: 8524109188210982666, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      propertyPath: 'balls.Array.data[3]'
+      value: 
+      objectReference: {fileID: 566622082}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-      insertIndex: 25
-      addedObject: {fileID: 1580967947416334047}
-    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-      insertIndex: 26
-      addedObject: {fileID: 7145214889803541231}
-    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 27
+      addedObject: {fileID: 2594367803728188737}
+    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      insertIndex: 28
       addedObject: {fileID: 584410978044516121}
     - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       insertIndex: 29
-      addedObject: {fileID: 2594367803728188737}
+      addedObject: {fileID: 1580967947416334047}
+    - targetCorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      insertIndex: 30
+      addedObject: {fileID: 7145214889803541231}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
 --- !u!114 &7032553082153656120
