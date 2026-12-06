@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,6 +17,10 @@ public class PlayerBall : Ball
     [SerializeField] private GameObject abilityText;
     [SerializeField] private float abilityPower;
     [SerializeField] private float aimTimeScale;
+    [SerializeField] private TrailRenderer trailRenderer;
+    [SerializeField][ColorUsage(true, true)] private Color trailBaseColor;
+    [SerializeField] private float currentTrailIntensity;
+
     // [SerializeField] private float uiMargin;
 
     private Vector3 startMousePos;
@@ -100,7 +105,7 @@ public class PlayerBall : Ball
     {
         if (isAiming)
         {
-            if(UIManager.Instance.isPaused)
+            if (UIManager.Instance.isPaused)
             {
                 launchQueued = true;
             }
@@ -136,6 +141,8 @@ public class PlayerBall : Ball
     {
         if (canAbility && !UIManager.Instance.isPaused)
         {
+            StartCoroutine(UpdateTrailIntensity(2));
+
             Launch(currentDirection, abilityPower, false);
 
             points = 0;
@@ -206,7 +213,7 @@ public class PlayerBall : Ball
         rectTransform.anchoredPosition3D = new Vector3(finalParentLocalPoint.x, finalParentLocalPoint.y, 0f);
     }
 
-    Vector3 GetMouseWorldPosition()
+    private Vector3 GetMouseWorldPosition()
     {
         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
         Vector3 screenPosWithDepth = new Vector3(mouseScreenPos.x, mouseScreenPos.y, 10f);
@@ -214,5 +221,29 @@ public class PlayerBall : Ball
         worldPos.z = 0f;
 
         return worldPos;
+    }
+
+    public IEnumerator UpdateTrailIntensity(float seconds)
+    {
+        ToggleTrailIntensity();
+
+        yield return new WaitForSeconds(seconds);
+
+        ToggleTrailIntensity();
+    }
+
+    private void ToggleTrailIntensity()
+    {
+        currentTrailIntensity = 7 - currentTrailIntensity;
+        float factor = Mathf.Pow(2f, currentTrailIntensity);
+
+        Color finalColor = new Color(
+            trailBaseColor.r * factor,
+            trailBaseColor.g * factor,
+            trailBaseColor.b * factor,
+            trailBaseColor.a
+        );
+
+        trailRenderer.material.SetColor("_Color1", finalColor);
     }
 }

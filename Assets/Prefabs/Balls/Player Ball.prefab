@@ -414,6 +414,9 @@ MonoBehaviour:
   abilityText: {fileID: 0}
   abilityPower: 50
   aimTimeScale: 0.1
+  trailRenderer: {fileID: 3924736865380573918}
+  trailBaseColor: {r: 2.9960785, g: 2.1960785, b: 2.1960785, a: 0}
+  currentTrailIntensity: 0
 --- !u!114 &-5095071134425834309
 MonoBehaviour:
   m_ObjectHideFlags: 0
