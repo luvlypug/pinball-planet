@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -6,13 +7,14 @@ public class MatchManager : MonoBehaviour
 {
     [SerializeField] private List<Material> teamOutlineMaterials;
     [SerializeField][ColorUsage(true)] private List<Color> teamColors;
+    [SerializeField] private TextMeshProUGUI TimerText;
 
     public PlayerBall player;
     public List<Ball> aiBalls = new List<Ball>();
     public TeamManager teamA;
     public TeamManager teamB;
     public int aiOnPlayerTeam = 2;
-    public float matchLength = 180f;
+    public float matchLength = 90f;
     public float adoptInterval = 0.5f;
     public float adoptMaxDistance = 4f;
     public bool startOnSceneLoad = true;
@@ -36,6 +38,45 @@ public class MatchManager : MonoBehaviour
         else
         {
             Debug.Log("MatchManager: startOnSceneLoad is off, call StartMatch() to begin");
+        }
+    }
+
+    void Update()
+    {
+        int seconds = Mathf.CeilToInt(Mathf.Max(0f, TimeRemaining));
+        TimerText.text = string.Format("{0}:{1:00}", seconds / 60, seconds % 60);
+
+        if (!matchRunning)
+        {
+            return;
+        }
+
+        adoptTimer += Time.deltaTime;
+
+        if (adoptTimer >= adoptInterval)
+        {
+            adoptTimer = 0f;
+            AdoptUnknownBalls();
+        }
+
+        TimeRemaining -= Time.deltaTime;
+
+        if (TimeRemaining <= 0f)
+        {
+            TimeRemaining = 0f;
+
+            if (teamA.Score > teamB.Score)
+            {
+                EndMatch(teamA, "time ran out");
+            }
+            else if (teamB.Score > teamA.Score)
+            {
+                EndMatch(teamB, "time ran out");
+            }
+            else
+            {
+                EndMatch(null, "time ran out with tied scores");
+            }
         }
     }
 
@@ -113,42 +154,6 @@ public class MatchManager : MonoBehaviour
             if (member != null && !member.gameObject.activeSelf)
             {
                 member.gameObject.SetActive(true);
-            }
-        }
-    }
-
-    void Update()
-    {
-        if (!matchRunning)
-        {
-            return;
-        }
-
-        adoptTimer += Time.deltaTime;
-
-        if (adoptTimer >= adoptInterval)
-        {
-            adoptTimer = 0f;
-            AdoptUnknownBalls();
-        }
-
-        TimeRemaining -= Time.deltaTime;
-
-        if (TimeRemaining <= 0f)
-        {
-            TimeRemaining = 0f;
-
-            if (teamA.Score > teamB.Score)
-            {
-                EndMatch(teamA, "time ran out");
-            }
-            else if (teamB.Score > teamA.Score)
-            {
-                EndMatch(teamB, "time ran out");
-            }
-            else
-            {
-                EndMatch(null, "time ran out with tied scores");
             }
         }
     }
@@ -235,13 +240,11 @@ public class MatchManager : MonoBehaviour
         if (showResultScreens && UIManager.Instance != null)
         {
             TeamMember playerMember = player != null ? player.GetComponent<TeamMember>() : null;
-            bool playerWon = winningTeam != null && playerMember != null && playerMember.team == winningTeam;
-            GameObject screen = playerWon ? UIManager.Instance.winScreen : UIManager.Instance.loseScreen;
+            //bool playerWon = winningTeam != null && playerMember != null && playerMember.team == winningTeam;
+            //GameObject screen = playerWon ? UIManager.Instance.winScreen : UIManager.Instance.loseScreen;
 
-            if (screen != null)
-            {
-                screen.SetActive(true);
-            }
+            UIManager.Instance.endScreen.SetActive(true);
+            UIManager.Instance.endText.text = resultText;
 
             UIManager.Instance.Pause();
         }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,6 +12,8 @@ public class UIManager : MonoBehaviour
 
     public GameObject winScreen;
     public GameObject loseScreen;
+    public GameObject endScreen;
+    public TextMeshProUGUI endText;
 
     [HideInInspector] public bool isPaused = false;
     [HideInInspector] public float currentTimeScale = 1;
@@ -56,9 +59,9 @@ public class UIManager : MonoBehaviour
         Time.timeScale = currentTimeScale;
     }
 
-    public void ReplayButton()
+    public void ReplayButton(int sceneIndex)
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(sceneIndex);
     }
 
     public void MainMenuButton()

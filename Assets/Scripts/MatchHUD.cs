@@ -13,7 +13,7 @@ public class MatchHUD : MonoBehaviour
 
     public MatchManager match;
     public bool showDetails = true;
-    public float panelWidth = 400f;
+    public float panelWidth = 600f;
 
     private GUIStyle labelStyle;
     private GUIStyle panelStyle;
@@ -61,33 +61,12 @@ public class MatchHUD : MonoBehaviour
         }
 
         BuildStyles();
-        DrawTimer();
 
         float lineHeight = labelStyle.fontSize * 1.7f;
         float y = 35f;
 
         y += DrawGroup(new Vector2(10f, y), match.teamA, lineHeight) + 10f;
         DrawGroup(new Vector2(10f, y), match.teamB, lineHeight);
-    }
-
-    void DrawTimer()
-    {
-        string text;
-        float width;
-
-        if (match.matchOver)
-        {
-            text = "MATCH OVER: " + match.resultText.ToUpper();
-            width = 460f;
-        }
-        else
-        {
-            int seconds = Mathf.CeilToInt(Mathf.Max(0f, match.TimeRemaining));
-            text = string.Format("{0}:{1:00}", seconds / 60, seconds % 60);
-            width = 160f;
-        }
-
-        GUI.Label(new Rect(Screen.width / 2f - width / 2f, 10f, width, timerStyle.fontSize * 1.8f), text, timerStyle);
     }
 
     float DrawGroup(Vector2 position, TeamManager group, float lineHeight)
