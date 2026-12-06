@@ -17,7 +17,7 @@ public class HopBall : Ball
     // abilitiy
     // (might have to update this later,
     // but for testing puroses I kept my previous ability code p much the same)
-    [SerializeField] private float hopForce = 5f; 
+    [SerializeField] private float hopForce = 10f; 
     
     private Vector3 threatPosition; 
     
@@ -39,7 +39,7 @@ public class HopBall : Ball
         { 
             ChooseBestDirection(); 
             power = Random.Range(minPower, maxPower); 
-            Launch(launchDirection, power); 
+            Launch(launchDirection, power);
         }
     } 
     
@@ -148,7 +148,7 @@ public class HopBall : Ball
     {
         if (canAbility)
         {
-            rb.linearVelocity = Vector3.up * hopForce;
+            rb.AddForce(Vector3.up * hopForce, ForceMode.Impulse);
 
             Debug.Log("Hop ball used hop");
 

@@ -319,7 +319,7 @@ MonoBehaviour:
   launchInterval: 3
   threatRadius: 10
   collisionPrediction: 1
-  hopForce: 2
+  hopForce: 50
 --- !u!114 &-7353337642434297270
 MonoBehaviour:
   m_ObjectHideFlags: 0
