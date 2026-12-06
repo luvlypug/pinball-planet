@@ -19,8 +19,6 @@ public class HopBall : Ball
     // but for testing puroses I kept my previous ability code p much the same)
     [SerializeField] private float hopForce = 5f; 
     
-    private float launchTimer; 
-    private Vector3 bestDirection; 
     private Vector3 threatPosition; 
     
     void Update() 
@@ -35,14 +33,13 @@ public class HopBall : Ball
 
         // should use launch from ball script but still uses the original checkforthreats() method
         currentDirection = GetCurrentDirection(); 
-        launchTimer += Time.deltaTime; 
         CheckForThreats(); 
         
-        if (launchTimer >= launchInterval && canLaunch) 
+        if (canLaunch) 
         { 
-            launchTimer = 0f; ChooseBestDirection(); 
-            power = maxPower; 
-            Launch(bestDirection, power); 
+            ChooseBestDirection(); 
+            power = Random.Range(minPower, maxPower); 
+            Launch(launchDirection, power); 
         }
     } 
     
@@ -142,7 +139,7 @@ public class HopBall : Ball
             if (utility > bestUtility) 
             {
                 bestUtility = utility; 
-                bestDirection = direction; 
+                launchDirection = direction; 
             } 
         }
     } 

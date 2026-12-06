@@ -17,5 +17,4 @@ public class SpeedTracker : MonoBehaviour
         PreviousSpeed = lastSpeed;
         lastSpeed = rb.linearVelocity.magnitude;
     }
-
 }

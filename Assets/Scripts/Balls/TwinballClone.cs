@@ -1,13 +1,10 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class TwinballClone : Ball
 {
     [SerializeField]
     private float thinkInterval = 0.5f;
-
-    [SerializeField]
-    private float launchPower = 10f;
     private TwinBall parent;
     private int familyID;
     private Transform attackTarget;
@@ -15,7 +12,7 @@ public class TwinballClone : Ball
 
     private void Start()
     {
-        InvokeRepeating(nameof(UpdateMovement),0f,thinkInterval);
+        InvokeRepeating(nameof(UpdateMovement), 0f, thinkInterval);
     }
 
     public void Initialize(TwinBall owner,int inheritedFamilyID,float lifetime)
@@ -31,23 +28,21 @@ public class TwinballClone : Ball
     {
         attackTarget = target;
     }
-    //the cloneball knows where it isd by knowing where it isnt
+
+    //the cloneball knows where it is by knowing where it isn't
     private void UpdateMovement()
     {
-        if (!initialized)
-            return;
-
-        Vector3 direction =
-            CalculateAttackDirection();
-
-        if (direction.sqrMagnitude > 0.01f)
+        if (initialized)
         {
-            currentDirection =
-                direction.normalized;
+            Vector3 direction = CalculateAttackDirection();
 
-            Launch(
-                currentDirection,
-                launchPower);
+            if (canLaunch && direction.sqrMagnitude > 0.01f)
+            {
+                launchDirection = direction.normalized;
+                power = maxPower;
+
+                Launch(launchDirection, power);
+            }
         }
     }
 
@@ -55,36 +50,27 @@ public class TwinballClone : Ball
     {
         if (attackTarget != null)
         {
-            return
-                (attackTarget.position
-                - transform.position)
-                .normalized;
+            return (attackTarget.position - transform.position).normalized;
         }
 
         if (parent != null)
         {
-            Transform enemy =
-                parent.GetClosestEnemy();
+            Transform enemy = parent.GetClosestEnemy();
 
             if (enemy != null)
             {
                 attackTarget = enemy;
 
-                return
-                    (enemy.position
-                    - transform.position)
-                    .normalized;
+                return (enemy.position - transform.position).normalized;
             }
         }
 
         return currentDirection;
     }
 
-    private IEnumerator DestroyAfterTime(
-        float lifetime)
+    private IEnumerator DestroyAfterTime(float lifetime)
     {
-        yield return new WaitForSeconds(
-            lifetime);
+        yield return new WaitForSeconds(lifetime);
 
         if (parent != null)
         {

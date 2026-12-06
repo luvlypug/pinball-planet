@@ -4655,6 +4655,10 @@ PrefabInstance:
       propertyPath: m_Axis.z
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 8417083633659768120, guid: ee18f60685d685a47bc4827a786bcc10, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

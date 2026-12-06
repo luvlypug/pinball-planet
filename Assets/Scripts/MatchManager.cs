@@ -61,8 +61,8 @@ public class MatchManager : MonoBehaviour
             }
         }
 
-        teamA.displayName = "Team A";
-        teamB.displayName = "Team B";
+        teamA.displayName = "Team Venus";
+        teamB.displayName = "Team Mars";
 
         teamA.Setup(this, teamB);
         teamB.Setup(this, teamA);

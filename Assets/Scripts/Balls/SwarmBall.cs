@@ -7,9 +7,6 @@ public class SwarmBall : Ball
     [SerializeField] private int rayCount = 24;
     [SerializeField] private float scanDist = 20f;
 
-    [SerializeField] private float launchPower = 5f;
-    [SerializeField] private Vector3 bestDirection = Vector3.forward;
-
     [SerializeField] private float riskTolerance = 0.5f;
     [SerializeField] private float pointReward = 10f;
     [SerializeField] private float ballReward = 10f;
@@ -226,15 +223,14 @@ public class SwarmBall : Ball
             if (utility > bestUtility)
             {
                 bestUtility = utility;
-                bestDirection = direction;
+                launchDirection = direction;
             }
         }
     }
 
     void LaunchAlongBest()
     {
-        launchDirection = bestDirection;
-        power = Mathf.Clamp(launchPower, minPower, maxPower);
+        power = Mathf.Clamp(power, minPower, maxPower);
         Launch(launchDirection, power);
     }
 

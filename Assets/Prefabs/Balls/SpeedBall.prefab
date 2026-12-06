@@ -298,6 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 830a20d89dd3f4260ac61707d9d0b331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedBall
+  isPlayer: 0
   speed: 1
   minPower: 1
   maxPower: 15
@@ -305,6 +306,7 @@ MonoBehaviour:
   faceOffsetY: 0
   faceOffsetZ: 0.5
   rb: {fileID: 0}
+  inDeadzone: 1
   canLaunch: 1
   canAbility: 0
   points: 0
@@ -312,9 +314,8 @@ MonoBehaviour:
   launchDirection: {x: 0, y: 0, z: 0}
   power: 0
   isEliminated: 0
+  abilityPower: 80
   rayCount: 24
-  launchPower: 15
-  launchCooldown: 3
   scanDist: 20
   riskTolerance: 0.5
   collisionPrediction: 1
@@ -339,6 +340,7 @@ MonoBehaviour:
   isPlayer: 0
   inDeadzone: 0
   totalPointsEarned: 0
+  knocks: 0
   lastHitter: {fileID: 0}
   lastHitTime: 0
   chosenPickup: {fileID: 0}

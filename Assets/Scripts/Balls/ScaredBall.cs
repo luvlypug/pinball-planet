@@ -38,7 +38,7 @@ public class ScaredBall : Ball, IHitboxReceiver
                 float directionX = Mathf.Cos(radians);
                 float directionZ = Mathf.Sin(radians);
 
-                Vector3 launchDirection = new Vector3(directionX, 0, directionZ);
+                launchDirection = new Vector3(directionX, 0, directionZ);
 
                 power = maxPower;
 

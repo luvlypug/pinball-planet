@@ -1,6 +1,6 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 // Midia zone
 
@@ -11,7 +11,6 @@ public class TwinBall : Ball
     [SerializeField] private float detectionRadius = 15f;
 
     [Header("Movement")]
-    [SerializeField] private float launchPower = 10f;
     [SerializeField] private float thinkInterval = 1f;
 
     [Header("Waypoints")]
@@ -63,17 +62,16 @@ public class TwinBall : Ball
 
     private void UpdateMovement()
     {
-        if (this.gameObject.activeSelf)
+        if (gameObject.activeSelf)
         {
             Vector3 moveDirection = CalculateSteering();
 
-            if (moveDirection.sqrMagnitude > 0.01f && canLaunch)
+            if (canLaunch && moveDirection.sqrMagnitude > 0.01f)
             {
-                currentDirection = moveDirection.normalized;
-                Launch(currentDirection, launchPower);
+                launchDirection = moveDirection.normalized;
+                Launch(launchDirection, power);
             }
         }
-        
     }
 
     //NOTE: allwaypoint stuff should not cause errors if there is no waypoints
@@ -109,6 +107,7 @@ public class TwinBall : Ball
     //now it beefs better
     //REWRITE NUMBRE THREE WOOOOO
     //ok nvm not so bad
+
     private Vector3 CalculateSteering()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
@@ -124,7 +123,9 @@ public class TwinBall : Ball
         foreach (Collider hit in hits)
         {
             if (hit.gameObject == gameObject)
+            {
                 continue;
+            }
 
             Vector3 toTarget = hit.transform.position - transform.position;
             float distance = toTarget.magnitude;
@@ -150,10 +151,7 @@ public class TwinBall : Ball
             //Priority 2: Avoid Danger
             if (hit.CompareTag("Danger") || hit.CompareTag("Deadzone"))
             {
-                avoidance +=
-                    (transform.position - hit.transform.position).normalized /
-                    Mathf.Max(distance, 0.1f);
-
+                avoidance += (transform.position - hit.transform.position).normalized / Mathf.Max(distance, 0.1f);
                 continue;
             }
 
@@ -179,13 +177,11 @@ public class TwinBall : Ball
             {
                 // Play defensively while clone attacks
 
-                Vector3 awayFromEnemy =
-                    (transform.position - closestEnemy.position).normalized;
+                Vector3 awayFromEnemy = (transform.position - closestEnemy.position).normalized;
 
                 desiredDirection = awayFromEnemy;
 
-                if (Vector3.Distance(transform.position,
-                    closestEnemy.position) < defensiveDistance)
+                if (Vector3.Distance(transform.position, closestEnemy.position) < defensiveDistance)
                 {
                     desiredDirection = awayFromEnemy;
                 }
@@ -194,10 +190,9 @@ public class TwinBall : Ball
             }
             else
             {
-                desiredDirection =
-                    (closestEnemy.position - transform.position).normalized;
+                desiredDirection = (closestEnemy.position - transform.position).normalized;
             }
-            if (!HasActiveClone() && closestEnemyDistance <= abilityRange && canAbility)
+            if (canAbility && !HasActiveClone() && closestEnemyDistance <= abilityRange)
             {
                 Ability();
             }
@@ -205,8 +200,7 @@ public class TwinBall : Ball
         // Second priority: points
         else if (closestPoint != null)
         {
-            desiredDirection =
-                (closestPoint.position - transform.position).normalized;
+            desiredDirection = (closestPoint.position - transform.position).normalized;
         }
         // Lowest priority: waypoints
         else
@@ -217,10 +211,8 @@ public class TwinBall : Ball
         //avoid obstacles but should still attack
         if (avoidance.sqrMagnitude > 0.01f)
         {
-            desiredDirection =
-                (desiredDirection + avoidance.normalized * 0.75f).normalized;
+            desiredDirection = (desiredDirection + avoidance.normalized * 0.75f).normalized;
         }
-
 
         return desiredDirection;
     }
@@ -229,53 +221,37 @@ public class TwinBall : Ball
     {
         if (canAbility)
         {
-            if (isClone || twinballPrefab == null)
-                return;
-
-            GameObject cloneObj = Instantiate(twinballPrefab, transform.position, transform.rotation);
-
-            TwinballClone clone = cloneObj.GetComponent<TwinballClone>();
-
-            if (clone != null)
+            if (!isClone && twinballPrefab != null)
             {
-                clone.Initialize(this,familyID,cloneLifetime);
+                GameObject cloneObj = Instantiate(twinballPrefab, transform.position, transform.rotation);
 
-                RegisterClone(clone); //my beloved chilkd, the aim-9 missile
+                TwinballClone clone = cloneObj.GetComponent<TwinballClone>();
 
-                StartCoroutine(abilityCooldown(coolDown));
-
-                Vector3 perpendicular = Vector3.Cross(currentDirection, Vector3.up);
-
-                if (perpendicular.sqrMagnitude < 0.01f)
+                if (clone != null)
                 {
-                    perpendicular = Vector3.Cross(currentDirection, Vector3.right);
+                    clone.Initialize(this, familyID, cloneLifetime);
+
+                    RegisterClone(clone); //my beloved chilkd, the aim-9 missile
+
+                    StartCoroutine(abilityCooldown(coolDown));
+
+                    Vector3 perpendicular = Vector3.Cross(currentDirection, Vector3.up);
+
+                    if (perpendicular.sqrMagnitude < 0.01f)
+                    {
+                        perpendicular = Vector3.Cross(currentDirection, Vector3.right);
+                    }
+
+                    perpendicular.Normalize();
+
+                    clone.Launch(perpendicular, cloneforce);
                 }
 
-                perpendicular.Normalize();
-
-                clone.Launch(perpendicular,cloneforce);
+                points = 0;
+                canAbility = false;
             }
-
-            points = 0;
-            canAbility = false;
         }
     }
-    /* old
-    private void InitializeClone(int inheritedFamilyID)
-    {
-        familyID = inheritedFamilyID;
-        isClone = true;
-
-        StartCoroutine(DestroyAfterTime());
-    }
-    private IEnumerator DestroyAfterTime()
-    {
-        yield return new WaitForSeconds(cloneLifetime);
-
-        Destroy(gameObject);
-    }
-    */
-
 
     public IEnumerator abilityCooldown(float seconds)
     {
@@ -298,11 +274,11 @@ public class TwinBall : Ball
     {
         activeClone = null;
     }
+
     //parent makes decisions for clone so this is here
     public Transform GetClosestEnemy()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position,
-                detectionRadius);
+        Collider[] hits = Physics.OverlapSphere(transform.position, detectionRadius);
 
         Transform closestEnemy = null;
         float closestDistance = float.MaxValue;
@@ -310,24 +286,23 @@ public class TwinBall : Ball
         foreach (Collider hit in hits)
         {
             if (!hit.CompareTag("Ball"))
-                continue;
-
-            if (hit.gameObject == gameObject)
-                continue;
-
-            TwinBall otherTwin =
-                hit.GetComponent<TwinBall>();
-
-            if (otherTwin != null &&
-                otherTwin.familyID == familyID)
             {
                 continue;
             }
 
-            float dist =
-                Vector3.Distance(
-                    transform.position,
-                    hit.transform.position);
+            if (hit.gameObject == gameObject)
+            {
+                continue;
+            }
+
+            TwinBall otherTwin = hit.GetComponent<TwinBall>();
+
+            if (otherTwin != null && otherTwin.familyID == familyID)
+            {
+                continue;
+            }
+
+            float dist = Vector3.Distance(transform.position, hit.transform.position);
 
             if (dist < closestDistance)
             {
@@ -338,6 +313,7 @@ public class TwinBall : Ball
 
         return closestEnemy;
     }
+
     private void OnDrawGizmosSelected()
     {
         //sight area

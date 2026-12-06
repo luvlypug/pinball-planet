@@ -14,7 +14,7 @@ public abstract class Ball : MonoBehaviour
 
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Coroutine launchCooldown;
-    [HideInInspector] public bool inDeadzone = true;
+    [HideInInspector] public bool inDeadzone = false;
     [HideInInspector] public bool canLaunch = false;
     [HideInInspector] public bool canAbility = false;
     [HideInInspector] public static int maxPoints = 100;
@@ -28,7 +28,7 @@ public abstract class Ball : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
-        StartCoroutine(LaunchCooldown(1));
+        launchCooldown = StartCoroutine(LaunchCooldown(1));
     }
 
     private void OnCollisionEnter(Collision collision)

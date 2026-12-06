@@ -1,20 +1,13 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 // jonah code hi (built off of rins code thank you credits to rin)
 
 public class SpeedBall : Ball
 {
+    [SerializeField] private float abilityPower;
+
     // launch directions 
     public int rayCount = 24;
-
-    // launch info
-    public float launchPower = 15f;
-    private Vector3 bestDirection; 
-
-    // timer for launchinf
-    private float launchTimer;
-    public float launchCooldown = 3f; 
 
     // how far sensors can look
     public float scanDist = 25f; 
@@ -24,14 +17,6 @@ public class SpeedBall : Ball
     public float collisionPrediction = 1f;
     public float threatTimer;
     public float threatCheckCooldown = 0.1f; 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-        // ball = GetComponent<Ball>();
-    }
 
     // Update is called once per frame
     void Update()
@@ -45,26 +30,23 @@ public class SpeedBall : Ball
         }
 
         threatTimer += Time.deltaTime;
-        launchTimer += Time.deltaTime;
 
         // dont want threats to be called each frame probably maybe
-        if (threatTimer >= threatCheckCooldown && canLaunch)
+        if (canLaunch && threatTimer >= threatCheckCooldown)
         {
             threatTimer = 0f;
-            CheckIncomming(); 
+            CheckIncoming(); 
         }
 
         // launch based on timer yayyy
-        if (launchTimer > launchCooldown && canLaunch)
+        if (canLaunch)
         {
-            launchTimer = 0f;
-
             ChooseBestDirection();
-            SpeedLaunch();
+            Launch(launchDirection, power);
         }
     }
 
-    void CheckIncomming()
+    void CheckIncoming()
     {
         GameObject[] balls = GameObject.FindGameObjectsWithTag("Ball");
 
@@ -147,35 +129,19 @@ public class SpeedBall : Ball
             if (utility > bestUtility)
             {
                 bestUtility = utility;
-                bestDirection = direction;
+                launchDirection = direction;
             }
+
+            power = maxPower;
         }
-    }
-
-    void SpeedLaunch()
-    {
-        Debug.Log(launchPower);
-
-        if (launchPower >= 25f) {
-            launchPower = 25f;
-        }
-
-        rb.linearVelocity = bestDirection * launchPower;
-
-        Debug.Log("speed ball is launching!");
-
-        if (launchPower >= 15f) {
-            launchPower = 15f;
-        }
-
     }
 
     public override void Ability()
     {
         if (canAbility)
         {
-            launchPower += 10f;
-            Debug.Log("speed ball is speeding up!");
+            ChooseBestDirection();
+            Launch(launchDirection, abilityPower, false);
 
             points = 0;
             canAbility = false;
