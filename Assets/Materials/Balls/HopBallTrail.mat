@@ -135,8 +135,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color1: {r: 0.1918831, g: 0.9094489, b: 0.9685534, a: 1}
-    - _Color2: {r: 0.028301716, g: 0.11224212, b: 1, a: 1}
+    - _Color1: {r: 2, g: 0.5333333, b: 0.7707273, a: 1}
+    - _Color2: {r: 1.7882353, g: 0.10980393, b: 0.45843777, a: 1}
     - _DissolveSpeed: {r: -5, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _MainTexSpeed: {r: 0.1, g: 0, b: 0, a: 0}
