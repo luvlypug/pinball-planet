@@ -1,8 +1,16 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class MatchHUD : MonoBehaviour
 {
+    [SerializeField] private Image scoreBar;
+    [SerializeField] private Image teamAScoreBar;
+    [SerializeField] private Image teamBScoreBar;
+    [SerializeField] private TextMeshProUGUI teamAPointsText;
+    [SerializeField] private TextMeshProUGUI teamBPointsText;
+
     public MatchManager match;
     public bool showDetails = true;
     public float panelWidth = 400f;
@@ -12,12 +20,37 @@ public class MatchHUD : MonoBehaviour
     private GUIStyle timerStyle;
     private int builtForHeight = -1;
 
+    void Start()
+    {
+        float scoreBarWidth = scoreBar.rectTransform.rect.width - 20;
+
+        teamAScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, scoreBarWidth / 2 + 10);
+        teamBScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, scoreBarWidth / 2 - 10);
+    }
+
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
         {
             showDetails = !showDetails;
         }
+
+        float scoreBarWidth = scoreBar.rectTransform.rect.width - 20;
+        float totalScore = match.teamA.Score + match.teamB.Score;
+
+        if (totalScore > 0)
+        {
+            teamAScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, match.teamA.Score / totalScore * scoreBarWidth + 10);
+            teamBScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, match.teamB.Score / totalScore * scoreBarWidth - 10);
+        }
+        else
+        {
+            teamAScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, scoreBarWidth / 2 + 10);
+            teamBScoreBar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, scoreBarWidth / 2 - 10);
+        }
+
+        teamAPointsText.text = "Team Venus " + match.teamA.Score.ToString();
+        teamBPointsText.text = match.teamB.Score.ToString() + " Team Mars";
     }
 
     void OnGUI()
@@ -31,12 +64,10 @@ public class MatchHUD : MonoBehaviour
         DrawTimer();
 
         float lineHeight = labelStyle.fontSize * 1.7f;
-        float y = 10f;
+        float y = 35f;
 
         y += DrawGroup(new Vector2(10f, y), match.teamA, lineHeight) + 10f;
         DrawGroup(new Vector2(10f, y), match.teamB, lineHeight);
-
-        GUI.Label(new Rect(10f, Screen.height - labelStyle.fontSize * 2f, 400f, labelStyle.fontSize * 2f), "H: show or hide ball details", labelStyle);
     }
 
     void DrawTimer()
@@ -62,31 +93,32 @@ public class MatchHUD : MonoBehaviour
     float DrawGroup(Vector2 position, TeamManager group, float lineHeight)
     {
         int lines = 3 + (showDetails ? group.members.Count : 0);
-        float height = lines * lineHeight + 20f;
-
-        GUILayout.BeginArea(new Rect(position.x, position.y, panelWidth, height), panelStyle);
-
-        string title = group.displayName;
-
-        if (ContainsPlayer(group))
-        {
-            title += " (you)";
-        }
-
-        string hex = ColorUtility.ToHtmlStringRGB(group.teamColor);
-        GUILayout.Label("<b><color=#" + hex + ">" + title + "</color></b>", labelStyle);
-        GUILayout.Label("Score " + group.Score + "   Knocked out " + group.enemyGutterKnocks + "   Lost " + group.friendlyGutterLosses, labelStyle);
-        GUILayout.Label("Friendly bumps " + group.friendlyBumps + "   Gutter escapes " + group.gutterEscapes, labelStyle);
+        float height = lines * lineHeight + 40f;
 
         if (showDetails)
         {
+            GUILayout.BeginArea(new Rect(position.x, position.y, panelWidth, height), panelStyle);
+
+            string title = group.displayName;
+
+            if (ContainsPlayer(group))
+            {
+                title += " (you)";
+            }
+
+            string hex = ColorUtility.ToHtmlStringRGB(group.teamColor);
+            GUILayout.Label("<b><color=#" + hex + ">" + title + "</color></b>", labelStyle);
+            GUILayout.Label("Score " + group.Score + "   Knocked out " + group.enemyGutterKnocks + "   Lost " + group.friendlyGutterLosses, labelStyle);
+            GUILayout.Label("Friendly bumps " + group.friendlyBumps + "   Gutter escapes " + group.gutterEscapes, labelStyle);
+
             foreach (TeamMember member in group.members)
             {
                 GUILayout.Label(MemberLine(group, member), labelStyle);
             }
+
+            GUILayout.EndArea();
         }
 
-        GUILayout.EndArea();
 
         return height;
     }
