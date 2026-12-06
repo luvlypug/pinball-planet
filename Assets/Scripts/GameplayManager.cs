@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GameplayManager : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class GameplayManager : MonoBehaviour
 
     public GameMode currentMode;
 
-    [HideInInspector] public int numEliminated;
+    public List<GameObject> remainingOpponents;
 
     void Awake()
     {

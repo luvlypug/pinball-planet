@@ -41,7 +41,7 @@ public class BallSpawner : MonoBehaviour
 
         balls[randomIndex].SetActive(true);
         balls[randomIndex].transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        balls[randomIndex].GetComponent<Ball>().Launch(90, Random.Range(50f, 100f), false);
+        balls[randomIndex].GetComponent<Ball>().Launch(90, Random.Range(50f, 80f), false);
         balls.RemoveAt(randomIndex);
         randomMax--;
 

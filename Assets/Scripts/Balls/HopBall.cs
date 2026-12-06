@@ -17,7 +17,7 @@ public class HopBall : Ball
     // abilitiy
     // (might have to update this later,
     // but for testing puroses I kept my previous ability code p much the same)
-    [SerializeField] private float hopForce = 2f; 
+    [SerializeField] private float hopForce = 5f; 
     
     private float launchTimer; 
     private Vector3 bestDirection; 

@@ -13,6 +13,8 @@ public abstract class Ball : MonoBehaviour
     [SerializeField] private float faceOffsetZ;
 
     [HideInInspector] public Rigidbody rb;
+    [HideInInspector] public Coroutine launchCooldown;
+    [HideInInspector] public bool inDeadzone = true;
     [HideInInspector] public bool canLaunch = false;
     [HideInInspector] public bool canAbility = false;
     [HideInInspector] public static int maxPoints = 100;
@@ -49,7 +51,7 @@ public abstract class Ball : MonoBehaviour
     {
         if (collider.gameObject.tag == "Deadzone")
         {
-            canLaunch = false;
+            inDeadzone = true;
         }
         if (collider.gameObject.name == "End")
         {
@@ -65,9 +67,9 @@ public abstract class Ball : MonoBehaviour
                 }
                 else
                 {
-                    GameplayManager.Instance.numEliminated++;
+                    GameplayManager.Instance.remainingOpponents.Remove(gameObject);
 
-                    if (GameplayManager.Instance.numEliminated >= 5)
+                    if (GameplayManager.Instance.remainingOpponents.Count == 0)
                     {
                         UIManager.Instance.winScreen.SetActive(true);
                         UIManager.Instance.Pause();
@@ -92,7 +94,7 @@ public abstract class Ball : MonoBehaviour
     {
         if (collider.gameObject.tag == "Deadzone")
         {
-            canLaunch = false;
+            inDeadzone = true;
         }
     }
 
@@ -100,7 +102,20 @@ public abstract class Ball : MonoBehaviour
     {
         if (collider.gameObject.tag == "Deadzone")
         {
-            canLaunch = true;
+            inDeadzone = false;
+
+            if (launchCooldown == null)
+            {
+                canLaunch = true;
+            }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (inDeadzone)
+        {
+            canLaunch = false;
         }
     }
 
@@ -112,11 +127,11 @@ public abstract class Ball : MonoBehaviour
         {
             if (isPlayer)
             {
-                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+                launchCooldown = StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
             }
             else
             {
-                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
+                launchCooldown = StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
             }
         }
     }
@@ -136,11 +151,11 @@ public abstract class Ball : MonoBehaviour
         {
             if (isPlayer)
             {
-                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
+                launchCooldown = StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 0.5f));
             }
             else
             {
-                StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
+                launchCooldown = StartCoroutine(LaunchCooldown(power / (maxPower - minPower) * 1.5f));
             }
         }
     }
@@ -167,7 +182,10 @@ public abstract class Ball : MonoBehaviour
     public IEnumerator LaunchCooldown(float seconds)
     {
         canLaunch = false;
+
         yield return new WaitForSeconds(seconds);
+
+        launchCooldown = null;
         canLaunch = true;
     }
 }
