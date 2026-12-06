@@ -5,7 +5,6 @@ public abstract class Ball : MonoBehaviour
 {
     [HideInInspector] public static int maxPoints = 100;
 
-
     public float speed;
     public float minPower;
     public float maxPower;

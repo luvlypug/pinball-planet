@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5360250242705882339}
   - component: {fileID: 668542746979266983}
   - component: {fileID: 5158616848102798020}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bumper Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 3655015161551173637}
   - component: {fileID: 794686357373197927}
   - component: {fileID: 7787069215679744806}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BumperModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

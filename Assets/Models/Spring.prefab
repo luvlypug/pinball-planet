@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4286936570115536346}
   - component: {fileID: 4958977659565668665}
   - component: {fileID: 2208346371181283768}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spring Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8818096182806168704}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 38512047126163721}
   - component: {fileID: 5025449448635791187}
   - component: {fileID: 55347018772170682}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spring Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 4552856612148917731}
   - component: {fileID: 6029852884622236097}
   - component: {fileID: 816363229105758508}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spring Top Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 1169340720141091955}
   - component: {fileID: 2399036166042578268}
   - component: {fileID: 8257699218707264716}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spring
   m_TagString: Untagged
   m_Icon: {fileID: 0}

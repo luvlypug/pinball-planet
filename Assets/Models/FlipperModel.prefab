@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8739370835454614953}
   - component: {fileID: 1608737592229607235}
   - component: {fileID: 3098649948213661289}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Flipper Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 3059853531906543408}
   - component: {fileID: 4035945256862455176}
   - component: {fileID: 8366538352327885297}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FlipperModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
