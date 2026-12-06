@@ -46,8 +46,6 @@ public class TwinBall : Ball
         {
             familyID = Random.Range(100000, 1000000);
         }
-        //testing
-        //canAbility = true;
 
         InvokeRepeating(nameof(UpdateMovement), 0f, thinkInterval);
     }
@@ -77,6 +75,7 @@ public class TwinBall : Ball
         }
         
     }
+
     //NOTE: allwaypoint stuff should not cause errors if there is no waypoints
     //moving to own method for tidyness
     //TODO: Random waypoint selection?

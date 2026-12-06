@@ -171,55 +171,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5115564261970974591, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
   m_PrefabInstance: {fileID: 7029565390996023056}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &566622082 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7138794605499030956, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &827594334 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 884012615742881427, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e104f48148faea44098113daaa36d064, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Twinball
---- !u!114 &889836755 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4472219049314717430, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 830a20d89dd3f4260ac61707d9d0b331, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpeedBall
---- !u!114 &1463600483 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2942242695875818295, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 964f25f803ea0ae4b8c682adb82bd951, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmAgent
---- !u!114 &1550644157 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 829360339581302300, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 566622082}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3803fd3ec498f874d831753f1405ac8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HopBall
 --- !u!1 &1847667029 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3343763272176426038, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
@@ -319,17 +270,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1737805027123104188 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4925056406125505532, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
-  m_PrefabInstance: {fileID: 7029565390996023056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bbc24a71391978458f44e7122e5d367, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScaredBall
 --- !u!4 &1793391604188608093
 Transform:
   m_ObjectHideFlags: 0
@@ -484,7 +424,7 @@ MonoBehaviour:
   endgameAssignCooldown: 3
   redirectLosers: 1
   tintBalls: 0
-  teamColor: {r: 0.8496097, g: 0.09952123, b: 0.8553459, a: 1}
+  teamColor: {r: 1, g: 0.85490197, b: 0.6431373, a: 1}
   displayName: Team
   members: []
   bonusPoints: 0
@@ -522,11 +462,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MatchManager
   player: {fileID: 2133091291}
   aiBalls:
-  - {fileID: 1737805027123104188}
-  - {fileID: 1550644157}
-  - {fileID: 889836755}
-  - {fileID: 1463600483}
-  - {fileID: 827594334}
+  - {fileID: 7029565390996023061}
+  - {fileID: 7029565390996023060}
+  - {fileID: 7029565390996023059}
+  - {fileID: 7029565390996023058}
+  - {fileID: 7029565390996023057}
   teamA: {fileID: 5058811545682592848}
   teamB: {fileID: 7032553082153656120}
   aiOnPlayerTeam: 2
@@ -654,7 +594,7 @@ PrefabInstance:
     - target: {fileID: 8524109188210982666, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: 'balls.Array.data[3]'
       value: 
-      objectReference: {fileID: 566622082}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -675,6 +615,61 @@ PrefabInstance:
       addedObject: {fileID: 10991860}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+--- !u!114 &7029565390996023057 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7371828847698406481, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e104f48148faea44098113daaa36d064, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Twinball
+--- !u!114 &7029565390996023058 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3809205970097572366, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964f25f803ea0ae4b8c682adb82bd951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmAgent
+--- !u!114 &7029565390996023059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4059464102446204233, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 830a20d89dd3f4260ac61707d9d0b331, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBall
+--- !u!114 &7029565390996023060 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8768835110184324394, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3803fd3ec498f874d831753f1405ac8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HopBall
+--- !u!114 &7029565390996023061 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8214195563503650475, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bbc24a71391978458f44e7122e5d367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaredBall
 --- !u!114 &7032553082153656120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +698,7 @@ MonoBehaviour:
   endgameAssignCooldown: 3
   redirectLosers: 1
   tintBalls: 0
-  teamColor: {r: 0.1864832, g: 0.84276724, b: 0.124559864, a: 1}
+  teamColor: {r: 1, g: 0.5882353, b: 0.5176471, a: 1}
   displayName: Team
   members: []
   bonusPoints: 0
