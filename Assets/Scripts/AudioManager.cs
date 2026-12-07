@@ -5,6 +5,21 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     public AudioSource clickButtonSound;
+    public AudioSource spawnSound;
+    public AudioSource launchSound;
+    public AudioSource environmentCollisionSound;
+    public AudioSource ballCollisionnSound;
+    public AudioSource bumperSound;
+    public AudioSource flipperSound;
+    public AudioSource maxPointsSound;
+    public AudioSource playerAbilitySound;
+    public AudioSource eliminateSound;
+    public AudioSource winSound;
+    public AudioSource loseSound;
+    public AudioSource endSound;
+    public AudioSource mainMenuAmbience;
+    public AudioSource mainMenuMusic;
+    public AudioSource gameplayMusic;
 
     void Awake()
     {
