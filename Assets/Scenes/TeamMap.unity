@@ -981,6 +981,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3343763272176426038, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
   m_PrefabInstance: {fileID: 7029565390996023056}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1923073200 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3640122409936013499, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+  m_PrefabInstance: {fileID: 7029565390996023056}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2044893982 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6376107954001055664, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
@@ -1219,6 +1224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamManager
   teamId: 0
+  spawn: {fileID: 1923073200}
   spawnPoints:
   - {fileID: 4687956384183785261}
   - {fileID: 7506453251393937813}
@@ -1339,6 +1345,10 @@ PrefabInstance:
     - target: {fileID: 1524788913594888611, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: currentMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2338287536184857933, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
+      propertyPath: m_text
+      value: Game over!
       objectReference: {fileID: 0}
     - target: {fileID: 2942242695875818295, guid: 99b55a30b660e684eac5bb5c3c160af0, type: 3}
       propertyPath: speed
@@ -1551,6 +1561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamManager
   teamId: 1
+  spawn: {fileID: 1923073200}
   spawnPoints:
   - {fileID: 8706640136791287294}
   - {fileID: 4911986785084336174}

@@ -27,6 +27,13 @@ public class MainMenuManager : MonoBehaviour
         #endif
     }
 
+    private void Start()
+    {
+        AudioManager.Instance.gameplayMusic.Stop();
+        AudioManager.Instance.mainMenuAmbience.Play();
+        AudioManager.Instance.mainMenuMusic.Play();
+    }
+
     // Buttons
     public void PlayButton()
     {
@@ -47,11 +54,17 @@ public class MainMenuManager : MonoBehaviour
 
     public void FreeForAllButton()
     {
+        AudioManager.Instance.mainMenuAmbience.Stop();
+        AudioManager.Instance.mainMenuMusic.Stop();
+        AudioManager.Instance.gameplayMusic.Play();
         SceneManager.LoadScene(1);
     }
 
     public void TeamButton()
     {
+        AudioManager.Instance.mainMenuAmbience.Stop();
+        AudioManager.Instance.mainMenuMusic.Stop();
+        AudioManager.Instance.gameplayMusic.Play();
         SceneManager.LoadScene(2);
     }
 

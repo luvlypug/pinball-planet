@@ -21,6 +21,8 @@ public class PlayerBall : Ball
     [SerializeField][ColorUsage(true, true)] private Color trailBaseColor;
     [SerializeField] private float currentTrailIntensity;
 
+    private bool hasPlayedMaxPointsSound = false;
+
     // [SerializeField] private float uiMargin;
 
     private Vector3 startMousePos;
@@ -36,6 +38,12 @@ public class PlayerBall : Ball
 
         if (points >= maxPoints)
         {
+            if (!hasPlayedMaxPointsSound)
+            {
+                AudioManager.Instance.maxPointsSound.Play();
+                hasPlayedMaxPointsSound = true;
+            }
+
             points = maxPoints;
             canAbility = true;
         }
@@ -141,12 +149,15 @@ public class PlayerBall : Ball
     {
         if (canAbility && !UIManager.Instance.isPaused)
         {
+            AudioManager.Instance.playerAbilitySound.Play();
+
             StartCoroutine(UpdateTrailIntensity(2));
 
             Launch(currentDirection, abilityPower, false);
 
             points = 0;
             canAbility = false;
+            hasPlayedMaxPointsSound = false;
         }
     }
 

@@ -233,6 +233,8 @@ public class TeamManager : MonoBehaviour
 
     private IEnumerator Respawn(TeamMember member)
     {
+        AudioManager.Instance.spawnSound.Play();
+
         float waited = 0f;
 
         while (waited < respawnDelay)

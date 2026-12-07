@@ -39,13 +39,27 @@ public abstract class Ball : MonoBehaviour
         {
             points += collision.gameObject.GetComponent<Point>().amount;
         }
-        if (collision.gameObject.tag == "Ball")
+        if (isPlayer)
         {
-
+            if (collision.gameObject.tag == "Ball")
+            {
+                AudioManager.Instance.playerBallCollisionSound.Play();
+            }
+            else
+            {
+                AudioManager.Instance.playerEnvironmentCollisionSound.Play();
+            }
         }
         else
         {
-
+            if (collision.gameObject.tag == "Ball")
+            {
+                AudioManager.Instance.ballCollisionSound.Play();
+            }
+            else
+            {
+                AudioManager.Instance.environmentCollisionSound.Play();
+            }
         }
     }
 
@@ -57,13 +71,15 @@ public abstract class Ball : MonoBehaviour
         }
         if (collider.gameObject.name == "End")
         {
+            AudioManager.Instance.eliminateSound.Play();
+
             if (GameplayManager.Instance.currentMode == GameplayManager.GameMode.FreeForAll)
             {
                 isEliminated = true;
 
-
                 if (gameObject.name == "Player Ball")
                 {
+                    AudioManager.Instance.loseSound.Play();
                     UIManager.Instance.loseScreen.SetActive(true);
                     UIManager.Instance.Pause();
                 }
@@ -73,6 +89,7 @@ public abstract class Ball : MonoBehaviour
 
                     if (GameplayManager.Instance.remainingOpponents.Count == 0)
                     {
+                        AudioManager.Instance.winSound.Play();
                         UIManager.Instance.winScreen.SetActive(true);
                         UIManager.Instance.Pause();
                     }
@@ -81,6 +98,7 @@ public abstract class Ball : MonoBehaviour
             else if (GameplayManager.Instance.currentMode == GameplayManager.GameMode.Team)
             {
                 isEliminated = true;
+                BallSpawner.Instance.balls.Add(gameObject);
             }
 
             if (face != null)
@@ -123,6 +141,15 @@ public abstract class Ball : MonoBehaviour
 
     public void Launch(Vector3 launchDirection, float power, bool useCooldown = true)
     {
+        if (isPlayer)
+        {
+            AudioManager.Instance.playerLaunchSound.Play();
+        }
+        else
+        {
+            AudioManager.Instance.launchSound.Play();
+        }
+
         rb.linearVelocity = launchDirection * power * speed;
 
         if (useCooldown)
@@ -140,6 +167,16 @@ public abstract class Ball : MonoBehaviour
 
     public void Launch(float launchAngleInDegrees, float power, bool useCooldown = true)
     {
+        if (isPlayer)
+        {
+            AudioManager.Instance.playerLaunchSound.Play();
+        }
+        else
+        {
+            AudioManager.Instance.launchSound.Play();
+        }
+
+
         float angleInRadians = launchAngleInDegrees * Mathf.Deg2Rad;
 
         float directionX = Mathf.Cos(angleInRadians);

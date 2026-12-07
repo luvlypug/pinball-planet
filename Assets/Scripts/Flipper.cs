@@ -17,6 +17,7 @@ public class Flipper : Point, IHitboxReceiver
     {
         if (collider.gameObject.tag == "Ball")
         {
+            AudioManager.Instance.flipperSound.Play();
             Coroutine coroutine = StartCoroutine(FlipFlipper());
         }
     }

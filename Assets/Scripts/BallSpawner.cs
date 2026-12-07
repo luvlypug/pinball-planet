@@ -39,6 +39,7 @@ public class BallSpawner : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
 
+        AudioManager.Instance.spawnSound.Play();
         balls[randomIndex].SetActive(true);
         balls[randomIndex].transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         balls[randomIndex].GetComponent<Ball>().Launch(90, Random.Range(50f, 80f), false);
@@ -63,6 +64,7 @@ public class BallSpawner : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
 
+        AudioManager.Instance.spawnSound.Play();
         balls[0].SetActive(true);
         balls[0].transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         balls[0].GetComponent<Ball>().Launch(90, Random.Range(50f, 100f), false);

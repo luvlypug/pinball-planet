@@ -6,9 +6,13 @@ public class AudioManager : MonoBehaviour
 
     public AudioSource clickButtonSound;
     public AudioSource spawnSound;
+    public AudioSource playerLaunchSound;
     public AudioSource launchSound;
+    public AudioSource playerEnvironmentCollisionSound;
     public AudioSource environmentCollisionSound;
-    public AudioSource ballCollisionnSound;
+    public AudioSource playerBallCollisionSound;
+    public AudioSource ballCollisionSound;
+    public AudioSource playerBumperSound;
     public AudioSource bumperSound;
     public AudioSource flipperSound;
     public AudioSource maxPointsSound;
